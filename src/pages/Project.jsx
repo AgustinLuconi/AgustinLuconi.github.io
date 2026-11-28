@@ -52,6 +52,8 @@ export default function ProjectPage({ id }) {
   const p = PROJECTS.find((x) => x.id === id) || PROJECTS[0];
   const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
   const [tab, setTab] = useState("preview");
+  const real = Boolean(p.shots);
+  const activeTab = real ? "preview" : tab;
 
   return (
     <div className="animate-fade-up px-4 pt-8 pb-20 sm:px-6 lg:px-12" style={{ "--hue": p.hue, "--clr": p.color }}>
@@ -71,7 +73,7 @@ export default function ProjectPage({ id }) {
       <Reveal delay={80} className="mt-8 flex flex-wrap gap-2.5">
         {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn-primary bg-(--hue)"><span>↗</span> {t(UI.viewCode)}</a>}
         {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-ghost"><span className="text-(--hue)">▶</span> {t(UI.liveDemo)}</a>}
-        {[["preview", "◉", "preview"], ["code", "{}", "code"]].map(([k, icon, label]) => (
+        {!real && [["preview", "◉", "preview"], ["code", "{}", "code"]].map(([k, icon, label]) => (
           <button key={k} onClick={() => setTab(k)} className={`btn-ghost ${tab === k ? "border-(--hue)" : ""}`}>
             <span className={tab === k ? "text-(--hue)" : "text-muted"}>{icon}</span> {label}
           </button>
@@ -79,8 +81,8 @@ export default function ProjectPage({ id }) {
       </Reveal>
 
       <Reveal delay={120} className="mt-8">
-        {tab === "preview" ? (
-          <InteractiveMock project={p} />
+        {activeTab === "preview" ? (
+          real ? <RealPreview project={p} /> : <InteractiveMock project={p} />
         ) : (
           <div className="overflow-hidden border border-line2 bg-bg2">
             <div className="flex items-center gap-3 border-b border-line bg-bg3 px-4 py-2.5 font-mono text-xs">
@@ -132,15 +134,21 @@ export default function ProjectPage({ id }) {
 
       <Reveal delay={80} className="mt-16">
         <Label>// screenshots</Label>
-        <div className="mb-4 grid gap-4 md:grid-cols-[2fr_1fr]">
-          <MockShot project={p} kind="dashboard" className="h-64 md:h-95" />
-          <MockShot project={p} kind="detail" className="h-64 md:h-95" />
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          <MockShot project={p} kind="list" className="h-56 md:h-60" />
-          <MockShot project={p} kind="chart" className="h-56 md:h-60" />
-          <MockShot project={p} kind="form" className="h-56 md:h-60" />
-        </div>
+        {real ? (
+          <Shot project={p} kind="mobile" className="aspect-390/844 w-full max-w-xs" />
+        ) : (
+          <>
+            <div className="mb-4 grid gap-4 md:grid-cols-[2fr_1fr]">
+              <MockShot project={p} kind="dashboard" className="h-64 md:h-95" />
+              <MockShot project={p} kind="detail" className="h-64 md:h-95" />
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              <MockShot project={p} kind="list" className="h-56 md:h-60" />
+              <MockShot project={p} kind="chart" className="h-56 md:h-60" />
+              <MockShot project={p} kind="form" className="h-56 md:h-60" />
+            </div>
+          </>
+        )}
       </Reveal>
 
       <Reveal delay={80} className="mt-16">
@@ -173,6 +181,41 @@ export default function ProjectPage({ id }) {
           {nextP.title} →
         </button>
       </Reveal>
+    </div>
+  );
+}
+
+const shotSrc = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+/** Captura real de la app (public/shots) */
+function Shot({ project: p, kind, className = "" }) {
+  return (
+    <div className={`relative overflow-hidden border border-line bg-bg2 ${className}`}>
+      <img
+        src={shotSrc(p.shots[kind])}
+        alt={`${p.title} — ${kind}`}
+        loading="lazy"
+        className="absolute inset-0 size-full object-cover object-top"
+      />
+    </div>
+  );
+}
+
+/** Vista previa con la captura real dentro de un marco de navegador */
+function RealPreview({ project: p }) {
+  const host = p.demo ? p.demo.replace(/^https?:\/\//, "").replace(/\/$/, "") : `${p.id}.app`;
+  return (
+    <div className="overflow-hidden border border-line2 bg-bg2">
+      <div className="flex items-center gap-3 border-b border-line bg-bg3 px-4 py-2.5 font-mono text-xs">
+        <Dots />
+        <span className="ml-2 truncate text-muted">{host}</span>
+        <span className="ml-auto text-[10px] whitespace-nowrap text-green">● LIVE</span>
+      </div>
+      <img src={shotSrc(p.shots.desktop)} alt={`${p.title} — vista principal`} className="block w-full" />
+      <div className="flex justify-between gap-3 border-t border-line bg-bg3 px-4 py-2.5 font-mono text-[11px] text-muted">
+        <span>captura real de la app en producción</span>
+        {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-(--hue) no-underline">try it live →</a>}
+      </div>
     </div>
   );
 }

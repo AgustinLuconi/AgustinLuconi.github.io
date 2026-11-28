@@ -100,56 +100,70 @@ export const PROJECTS = [
       en: "Fullstack · Product · Scraping",
     },
     summary: {
-      es: "Comparador de precios de supermercados y mayoristas con seguimiento histórico de inflación y cotización del dólar.",
-      en: "Price comparator for supermarkets and wholesalers with historical inflation and dollar tracking.",
+      es: "Comparador de precios de 9 cadenas de supermercados argentinos, con historial de precios y contexto de inflación y dólar.",
+      en: "Price comparator for 9 Argentine supermarket chains, with price history and inflation and dollar context.",
     },
     problem: {
-      es: "En Argentina los precios cambian cada semana. Compará 3 supermercados y no sabés cuánto subió tu canasta mes a mes.",
-      en: "In Argentina prices change every week. Compare 3 supermarkets and you don't know how much your basket went up month to month.",
+      es: "En Argentina los precios cambian todo el tiempo y cada supermercado tiene su propio catálogo. Comparar una canasta entre cadenas es lento y no se ve cómo evolucionó.",
+      en: "In Argentina prices change constantly and every supermarket has its own catalog. Comparing a basket across chains is slow and you can't see how it evolved.",
     },
     solution: {
-      es: "Scraping diario normalizado por SKU, índice de inflación sobre una canasta editable, gráficos de histórico del dólar.",
-      en: "Daily scraping normalized by SKU, inflation index on an editable basket, historical dollar charts.",
+      es: "Scraping de las APIs de cada cadena, productos unificados por código de barras y un historial de precios junto a la inflación y la cotización del dólar.",
+      en: "Scraping of each chain's APIs, products matched by barcode, and a price history alongside inflation and the dollar rate.",
     },
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Python",
-      "PostgreSQL",
-      "Recharts",
-      "Tailwind",
-      "Vercel",
-    ],
+    stack: ["React", "FastAPI", "SQLAlchemy", "PostgreSQL", "Swagger", "Vercel"],
     highlights: {
       es: [
         {
-          t: "Scraping diario",
-          d: "10+ fuentes normalizadas en una misma base",
+          t: "9 cadenas de supermercados",
+          d: "Precios de cada cadena en un solo buscador",
         },
-        { t: "Índice de inflación propio", d: "Canasta editable por usuario" },
         {
-          t: "Histórico del dólar",
-          d: "Blue, MEP, CCL, oficial — todos los cierres",
+          t: "Matching por código de barras",
+          d: "El mismo producto unificado entre cadenas",
         },
-        { t: "Alertas de precio", d: "Email cuando un producto cambia >10%" },
+        {
+          t: "Historial y contexto económico",
+          d: "Evolución de precios junto a inflación y dólar",
+        },
+        {
+          t: "API REST documentada",
+          d: "13 endpoints documentados con Swagger",
+        },
       ],
       en: [
-        { t: "Daily scraping", d: "10+ sources normalized in one DB" },
-        { t: "Custom inflation index", d: "User-editable basket" },
-        { t: "Dollar historical", d: "Blue, MEP, CCL, official — all closes" },
-        { t: "Price alerts", d: "Email when a product changes >10%" },
+        {
+          t: "9 supermarket chains",
+          d: "Every chain's prices in a single search",
+        },
+        {
+          t: "Barcode matching",
+          d: "The same product unified across chains",
+        },
+        {
+          t: "History and economic context",
+          d: "Price evolution next to inflation and the dollar",
+        },
+        {
+          t: "Documented REST API",
+          d: "13 endpoints documented with Swagger",
+        },
       ],
     },
     stats: [
-      { k: "Sources", v: "10+" },
-      { k: "SKUs", v: "~3.2k" },
-      { k: "Users", v: "~800" },
-      { k: "Data points", v: "1M+" },
+      { k: "Chains", v: "9" },
+      { k: "Products", v: "7.4k+" },
+      { k: "Categories", v: "17" },
+      { k: "Endpoints", v: "13" },
     ],
     color: "#4A6FA5",
     hue: "#5eb4ff",
     repo: "https://github.com/AgustinLuconi/A_Cuanto_Esta",
     demo: "https://a-cuanto-esta-eight.vercel.app/",
+    shots: {
+      desktop: "shots/a-cuanto-esta-desktop.png",
+      mobile: "shots/a-cuanto-esta-mobile.png",
+    },
   },
   {
     id: "control-comida",
@@ -293,15 +307,19 @@ export const PROJECTS = [
       ],
     },
     stats: [
+      { k: "Modules", v: "8" },
       { k: "Backend", v: "Hexagonal" },
       { k: "AI", v: "Gemini" },
       { k: "Reports", v: "PDF" },
-      { k: "Briefing", v: "Daily" },
     ],
     color: "#8E6BB0",
     hue: "#c792ff",
     repo: "https://github.com/AgustinLuconi/Peso_Argentino",
     demo: "https://peso-argentino-delta.vercel.app/",
+    shots: {
+      desktop: "shots/peso-argentino-desktop.png",
+      mobile: "shots/peso-argentino-mobile.png",
+    },
   },
 ];
 
