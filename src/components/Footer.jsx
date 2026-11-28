@@ -34,7 +34,7 @@ export default function Footer({ onOpenCmd }) {
             <span className="text-green">▊</span> agustin<span className="text-muted">.</span>luconi
           </div>
           <p className="m-0 max-w-100 text-[13px] leading-normal text-muted">
-            {t({ es: "Desarrollador fullstack basado en Mendoza. Construyo productos de punta a punta.", en: "Fullstack developer based in Mendoza. I build products end-to-end." })}
+            {t({ es: "Estudiante de Desarrollo de Software en Mendoza. Busco mi primer puesto como desarrollador junior.", en: "Software Development student in Mendoza. Looking for my first junior developer position." })}
           </p>
         </div>
         {cols.map((col) => (

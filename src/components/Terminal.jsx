@@ -37,8 +37,8 @@ export default function InteractiveTerminal() {
       add("  sudo hire_me     — ಠ_ಠ");
     } else if (c === "whoami") {
       add("agustin_luconi");
-      add("  fullstack developer · Mendoza, AR");
-      add("  self-taught, project-driven, shipping real things.");
+      add("  software development student · Mendoza, AR");
+      add("  looking for a first junior developer role.");
     } else if (c === "ls projects" || c === "ls") {
       PROJECTS.forEach((p) => add(`  drwxr-xr-x  ${p.num}  ${p.year}  ${p.id}/  ${p.title}`));
     } else if (c.startsWith("cat ")) {

@@ -37,7 +37,7 @@ export default function ContactPage() {
       </PageHeader>
       <Reveal>
         <p className="mt-5 max-w-160 text-base text-muted sm:text-lg">
-          {t({ es: "Dejame un mensaje y te respondo en menos de 24hs. O si preferís, escribime directo.", en: "Drop me a message and I'll reply within 24h. Or if you prefer, write me directly." })}
+          {t({ es: "Dejame un mensaje o, si preferís, escribime directo.", en: "Drop me a message or, if you prefer, write me directly." })}
         </p>
       </Reveal>
 
@@ -97,7 +97,7 @@ export default function ContactPage() {
           <div className="mt-6 border border-line bg-bg2 p-5">
             <div className="mb-2 font-mono text-[11px] tracking-[1px] text-green uppercase">● available</div>
             <p className="m-0 text-[13px] leading-normal text-muted">
-              {t({ es: "Disponible para roles fullstack. Presencial en Mendoza o remoto. Arranco rápido.", en: "Available for fullstack roles. On-site in Mendoza or remote. Can start quickly." })}
+              {t({ es: "Busco mi primer puesto como desarrollador junior.", en: "I'm looking for my first position as a junior developer." })}
             </p>
           </div>
         </Reveal>

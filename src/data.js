@@ -1,5 +1,5 @@
 export const AGUSTIN = {
-  name: "Agustin Luconi",
+  name: "Agustín Luconi",
   handle: "agustin.luconi",
   email: "agusluconi06@gmail.com",
   linkedin: "linkedin.com/in/agustin-luconi",
@@ -16,84 +16,87 @@ export const PROJECTS = [
     num: "01",
     title: "Sistema Casa de Cambio",
     year: "2025",
-    category: { es: "Sistema interno · ERP", en: "Internal system · ERP" },
+    category: { es: "Sistema interno · Desktop", en: "Internal system · Desktop" },
     role: {
       es: "Fullstack · Arquitectura · UI",
       en: "Fullstack · Architecture · UI",
     },
     summary: {
-      es: "Plataforma completa para gestionar las operaciones diarias de una casa de cambio: compra/venta multi-divisa, cuentas de clientes, arqueo y reportes.",
-      en: "Full platform for managing daily operations of an exchange house: multi-currency buy/sell, client accounts, cash closing and reports.",
+      es: "Aplicación de escritorio para gestionar las operaciones de una casa de cambio: compra y venta multi-divisa, contabilidad de doble entrada, arqueo y cierre de caja.",
+      en: "Desktop application to manage the operations of an exchange house: multi-currency buy and sell, double-entry bookkeeping, cash count and day closing.",
     },
     problem: {
-      es: "La operación se manejaba con planillas de Excel y cuadernos. Errores de arqueo, información perdida, imposible auditar.",
-      en: "Operations were handled with spreadsheets and notebooks. Balancing errors, lost info, impossible to audit.",
+      es: "Una casa de cambio mueve varias monedas todos los días y necesita saber, en cualquier momento, cuánto tiene de cada una, a qué costo y que la caja cierre.",
+      en: "An exchange house moves several currencies every day and needs to know, at any time, how much it holds of each, at what cost, and that the cash balances.",
     },
     solution: {
-      es: "Un sistema de doble entrada con trazabilidad total, multi-usuario, multi-divisa y reportes en tiempo real.",
-      en: "A double-entry system with full traceability, multi-user, multi-currency and real-time reports.",
+      es: "Un sistema de doble entrada donde cada operación genera sus movimientos contables, con costo promedio ponderado por moneda, arqueo, cierre de caja diario y registro de auditoría.",
+      en: "A double-entry system where every operation generates its accounting entries, with weighted average cost per currency, cash count, daily closing and an audit log.",
     },
     stack: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
+      "C#",
+      ".NET 8",
+      "Avalonia UI",
       "PostgreSQL",
-      "Prisma",
-      "Tailwind",
+      "Entity Framework Core",
+      "xUnit",
       "Docker",
+      "QuestPDF",
     ],
     highlights: {
       es: [
         {
-          t: "Multi-divisa en tiempo real",
-          d: "USD, EUR, BRL, CLP con cotizaciones actualizadas",
+          t: "Contabilidad de doble entrada",
+          d: "Cada operación genera sus movimientos de débito y crédito",
         },
         {
-          t: "Arqueo automatizado",
-          d: "Cierre de caja diario con diferencias auditadas",
+          t: "Costo promedio ponderado",
+          d: "Seguimiento del precio promedio de cada moneda",
         },
         {
-          t: "Trazabilidad completa",
-          d: "Cada operación registrada con usuario, IP y timestamp",
+          t: "Arqueo y cierre de caja",
+          d: "Ajustes automáticos por diferencias y bloqueo del día cerrado",
         },
         {
-          t: "Reportes en vivo",
-          d: "Dashboard del dueño con métricas del día",
+          t: "Auditoría",
+          d: "Cada modificación queda registrada en un log de auditoría",
         },
       ],
       en: [
         {
-          t: "Real-time multi-currency",
-          d: "USD, EUR, BRL, CLP with live rates",
+          t: "Double-entry bookkeeping",
+          d: "Every operation generates its debit and credit entries",
         },
         {
-          t: "Automated closing",
-          d: "Daily cash closing with audited differences",
+          t: "Weighted average cost",
+          d: "Average price tracking for each currency",
         },
         {
-          t: "Full audit trail",
-          d: "Every op logged with user, IP and timestamp",
+          t: "Cash count and day closing",
+          d: "Automatic adjustments for differences and closed-day lock",
         },
-        { t: "Live reports", d: "Owner dashboard with today's metrics" },
+        {
+          t: "Audit trail",
+          d: "Every change is recorded in an audit log",
+        },
       ],
     },
     stats: [
-      { k: "OPS/day", v: "~450" },
-      { k: "Currencies", v: "4" },
-      { k: "Users", v: "8" },
-      { k: "Uptime", v: "99.9%" },
+      { k: "Platform", v: "Desktop" },
+      { k: "Runtime", v: ".NET 8" },
+      { k: "Database", v: "PostgreSQL" },
+      { k: "Version", v: "1.6" },
     ],
     color: "#D4A574",
     hue: "#ffb86b",
-    repo: "https://github.com/AgustinLuconi",
+    repo: null,
     demo: null,
   },
   {
     id: "a-cuanto-esta",
     num: "02",
     title: "¿A cuánto está?",
-    year: "2025",
+    year: "2026",
     category: { es: "Web app pública", en: "Public web app" },
     role: {
       es: "Fullstack · Producto · Scraping",
@@ -166,111 +169,88 @@ export const PROJECTS = [
     },
   },
   {
-    id: "control-comida",
+    id: "myburgers-pos",
     num: "03",
-    title: "Control de Comida",
-    year: "2025",
+    title: "MyBurgers POS",
+    year: "2026",
     category: { es: "App móvil + web", en: "Mobile + web app" },
     role: { es: "Fullstack · UX · Mobile", en: "Fullstack · UX · Mobile" },
     summary: {
-      es: "Stock, ventas, recetas y costeo para comercios de comida. Móvil offline-first + web sincronizadas.",
-      en: "Stock, sales, recipes and costing for food businesses. Offline-first mobile + synced web.",
+      es: "Punto de venta y gestión para un negocio de comida: ventas, menú, inventario de ingredientes, costeo de recetas y reportes, como PWA y app nativa.",
+      en: "Point of sale and management for a food business: sales, menu, ingredient inventory, recipe costing and reports, as a PWA and native app.",
     },
     problem: {
-      es: "Un comercio de comida no sabe cuál es su margen real. Pierde plata en mermas, no sabe qué reponer.",
-      en: "A food business doesn't know its real margin. Loses money on waste, doesn't know what to restock.",
+      es: "Un negocio de comida necesita registrar ventas, controlar el stock de ingredientes y saber cuánto cuesta cada plato, todo desde el celular.",
+      en: "A food business needs to record sales, track ingredient stock and know what each dish costs, all from a phone.",
     },
     solution: {
-      es: "Recetas con costeo automático, stock que se descuenta en cada venta, alertas de reposición.",
-      en: "Recipes with auto-costing, stock that deducts on every sale, restock alerts.",
+      es: "Una app mobile-first con punto de venta, catálogo, inventario, recetas con costeo y reportes de ventas en PDF, sincronizada en tiempo real con Firestore.",
+      en: "A mobile-first app with point of sale, catalog, inventory, recipes with costing and PDF sales reports, synced in real time with Firestore.",
     },
     stack: [
-      "React Native",
-      "Next.js",
+      "React",
       "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Node.js",
-      "Expo",
+      "Firebase",
+      "Tailwind CSS",
+      "Vite",
+      "Capacitor",
+      "Recharts",
+      "jsPDF",
     ],
     highlights: {
       es: [
-        { t: "Offline-first", d: "La cocina no siempre tiene internet" },
-        { t: "Costeo automático", d: "Cambiás un insumo, se recalcula todo" },
-        { t: "Sync móvil/web", d: "Mozos en el teléfono, dueño en la PC" },
-        { t: "Alertas de stock", d: "Push notification cuando falta algo" },
+        {
+          t: "Punto de venta",
+          d: "Carrito, clientes y medios de pago: efectivo, transferencia y MercadoPago",
+        },
+        {
+          t: "Inventario de ingredientes",
+          d: "Stock por categoría y unidad de medida",
+        },
+        {
+          t: "Recetas y costeo",
+          d: "Calculadora de costos de cada receta",
+        },
+        {
+          t: "Tiempo real y reportes",
+          d: "Datos sincronizados con Firestore, gráficos y exportación a PDF",
+        },
       ],
       en: [
-        { t: "Offline-first", d: "Kitchens don't always have wifi" },
         {
-          t: "Auto costing",
-          d: "Change one ingredient, all recipes recompute",
+          t: "Point of sale",
+          d: "Cart, clients and payment methods: cash, transfer and MercadoPago",
         },
-        { t: "Mobile/web sync", d: "Waiters on phones, owner on PC" },
-        { t: "Stock alerts", d: "Push notifications when low" },
+        {
+          t: "Ingredient inventory",
+          d: "Stock by category and unit of measure",
+        },
+        {
+          t: "Recipes and costing",
+          d: "Cost calculator for every recipe",
+        },
+        {
+          t: "Real time and reports",
+          d: "Data synced with Firestore, charts and PDF export",
+        },
       ],
     },
     stats: [
-      { k: "Platforms", v: "iOS/And/Web" },
-      { k: "Recipes", v: "Unlimited" },
-      { k: "Offline", v: "Full" },
-      { k: "Sync", v: "Real-time" },
+      { k: "Frontend", v: "React 19" },
+      { k: "Backend", v: "Firebase" },
+      { k: "Native", v: "Capacitor" },
+      { k: "Version", v: "1.7" },
     ],
     color: "#6B8E4E",
     hue: "#7cff6b",
-    repo: "https://github.com/AgustinLuconi",
-    demo: null,
-  },
-  {
-    id: "stock-control",
-    num: "04",
-    title: "Stock Control App",
-    year: "2024",
-    category: { es: "Herramienta de análisis", en: "Analysis tool" },
-    role: { es: "Fullstack · Data viz", en: "Fullstack · Data viz" },
-    summary: {
-      es: "Watchlists de acciones, comparativas y análisis técnico con indicadores en vivo.",
-      en: "Stock watchlists, comparisons and technical analysis with live indicators.",
-    },
-    problem: {
-      es: "Las plataformas gratis tienen UI saturada. Quería algo limpio para monitorear pocos activos bien.",
-      en: "Free platforms have cluttered UI. I wanted something clean to monitor a few assets well.",
-    },
-    solution: {
-      es: "Watchlists personales, comparación lado a lado, cálculo de indicadores del lado del cliente.",
-      en: "Personal watchlists, side-by-side comparison, client-side indicator calc.",
-    },
-    stack: ["React", "TypeScript", "D3.js", "Node.js", "Redis", "Express"],
-    highlights: {
-      es: [
-        { t: "Datos en vivo", d: "WebSocket a múltiples proveedores" },
-        { t: "Indicadores técnicos", d: "SMA, EMA, RSI, MACD, Bollinger" },
-        { t: "Comparación multi-activo", d: "Hasta 8 tickers superpuestos" },
-        { t: "Exportable", d: "CSV, PNG, JSON de cualquier vista" },
-      ],
-      en: [
-        { t: "Live data", d: "WebSocket to multiple providers" },
-        { t: "Technical indicators", d: "SMA, EMA, RSI, MACD, Bollinger" },
-        { t: "Multi-asset compare", d: "Up to 8 overlaid tickers" },
-        { t: "Exportable", d: "CSV, PNG, JSON of any view" },
-      ],
-    },
-    stats: [
-      { k: "Indicators", v: "12" },
-      { k: "Providers", v: "3" },
-      { k: "Tickers", v: "~200" },
-      { k: "Latency", v: "<300ms" },
-    ],
-    color: "#C44536",
-    hue: "#ff6b6b",
-    repo: "https://github.com/AgustinLuconi",
+    repo: null,
     demo: null,
   },
   {
     id: "peso-argentino",
-    num: "05",
+    num: "04",
     title: "Peso Argentino",
-    year: "2025",
+    year: "2026",
     category: { es: "Herramienta de análisis", en: "Analysis tool" },
     role: {
       es: "Fullstack · Arquitectura · IA",
@@ -325,56 +305,44 @@ export const PROJECTS = [
 
 export const STACK = [
   {
-    cat: "Frontend",
+    cat: "Languages",
     color: "var(--color-green)",
-    items: [
-      { n: "React", lvl: 5 },
-      { n: "Next.js", lvl: 5 },
-      { n: "TypeScript", lvl: 5 },
-      { n: "Tailwind", lvl: 5 },
-      { n: "React Native", lvl: 4 },
-    ],
+    items: ["JavaScript", "TypeScript", "Python", "Dart", "Java", "C#", "HTML", "CSS"],
+  },
+  {
+    cat: "Frontend & mobile",
+    color: "var(--color-blue)",
+    items: ["React", "Tailwind CSS", "Flutter", "Capacitor"],
   },
   {
     cat: "Backend",
-    color: "var(--color-blue)",
-    items: [
-      { n: "Node.js", lvl: 5 },
-      { n: "Express", lvl: 5 },
-      { n: "Python", lvl: 4 },
-      { n: "REST APIs", lvl: 5 },
-      { n: "WebSockets", lvl: 4 },
-    ],
-  },
-  {
-    cat: "Database",
     color: "var(--color-amber)",
-    items: [
-      { n: "PostgreSQL", lvl: 5 },
-      { n: "Prisma", lvl: 5 },
-      { n: "Redis", lvl: 4 },
-      { n: "SQL", lvl: 5 },
-    ],
+    items: ["Node.js", "Express", "FastAPI", "SQLModel", "REST APIs", "JWT auth"],
   },
   {
-    cat: "Design",
+    cat: "Databases",
     color: "var(--color-pink)",
-    items: [
-      { n: "Figma", lvl: 5 },
-      { n: "UI Design", lvl: 5 },
-      { n: "Design Systems", lvl: 4 },
-    ],
+    items: ["PostgreSQL", "MySQL", "SQLite", "SQL", "Prisma", "Firebase", "Supabase"],
   },
   {
-    cat: "DevOps",
+    cat: "Tools & deploy",
     color: "var(--color-purple)",
-    items: [
-      { n: "Git", lvl: 5 },
-      { n: "Docker", lvl: 4 },
-      { n: "Linux", lvl: 4 },
-      { n: "Vercel", lvl: 5 },
-      { n: "CI/CD", lvl: 4 },
-    ],
+    items: ["Git", "GitHub", "Vercel", "Docker", "Render", "Railway"],
+  },
+  {
+    cat: "Integrations & AI",
+    color: "var(--color-green)",
+    items: ["WhatsApp", "Gemini", "AI coding tools"],
+  },
+  {
+    cat: "BPM & automation",
+    color: "var(--color-blue)",
+    items: ["Sayges", "Bonisoft", "Process modeling"],
+  },
+  {
+    cat: "Design & methods",
+    color: "var(--color-amber)",
+    items: ["OOP", "UML", "Scrum", "Clean Architecture"],
   },
 ];
 
@@ -383,40 +351,40 @@ export const SERVICES = [
     id: "fullstack",
     icon: "◆",
     color: "var(--color-green)",
-    title: { es: "Desarrollo fullstack", en: "Fullstack development" },
+    title: { es: "Web y mobile", en: "Web and mobile" },
     desc: {
-      es: "Producto completo — DB, API, frontend e interfaz — con arquitectura pensada para escalar.",
-      en: "End-to-end product — DB, API, frontend and UI — with architecture built to scale.",
+      es: "Aplicaciones web y mobile con React, Node.js y Flutter.",
+      en: "Web and mobile applications with React, Node.js and Flutter.",
     },
   },
   {
     id: "systems",
     icon: "▲",
     color: "var(--color-blue)",
-    title: { es: "Sistemas internos", en: "Internal systems" },
+    title: { es: "Backend y datos", en: "Backend and data" },
     desc: {
-      es: "Paneles, ERPs a medida, inventario. Herramientas que reemplazan planillas de Excel.",
-      en: "Dashboards, custom ERPs, inventory. Tools that replace spreadsheets.",
+      es: "APIs REST con FastAPI y Express, autenticación con JWT, bases de datos relacionales y scraping.",
+      en: "REST APIs with FastAPI and Express, JWT authentication, relational databases and scraping.",
     },
   },
   {
     id: "interfaces",
     icon: "●",
     color: "var(--color-pink)",
-    title: { es: "Diseño de interfaces", en: "Interface design" },
+    title: { es: "BPM y automatización", en: "BPM and automation" },
     desc: {
-      es: "Diseño e implementación: wireframes, prototipos, sistemas y código listo para producción.",
-      en: "Design and implementation: wireframes, prototypes, systems and production-ready code.",
+      es: "Modelado de procesos y automatización de tareas con Sayges y Bonisoft, con documentación para el equipo.",
+      en: "Process modeling and task automation with Sayges and Bonisoft, documented for the team.",
     },
   },
   {
     id: "data",
     icon: "■",
     color: "var(--color-amber)",
-    title: { es: "Datos y APIs", en: "Data & APIs" },
+    title: { es: "Integraciones e IA", en: "Integrations and AI" },
     desc: {
-      es: "Integraciones, scraping, pipelines y APIs propias. Normalización y visualización.",
-      en: "Integrations, scraping, pipelines and custom APIs. Normalization and viz.",
+      es: "Integraciones con WhatsApp e inteligencia artificial, como el copiloto con Gemini de Peso Argentino.",
+      en: "WhatsApp and artificial intelligence integrations, like the Gemini copilot in Peso Argentino.",
     },
   },
 ];
@@ -424,34 +392,40 @@ export const SERVICES = [
 export const TIMELINE = [
   {
     year: "2024",
-    title: { es: "Primer proyecto real", en: "First real project" },
+    title: {
+      es: "Tecnicatura en Desarrollo de Software",
+      en: "Software Development degree",
+    },
     desc: {
-      es: "Stock Control App — arranco con análisis financiero.",
-      en: "Stock Control App — started with financial analysis.",
+      es: "Empiezo la carrera en el IES Rosario Vera Peñaloza.",
+      en: "I start the degree at IES Rosario Vera Peñaloza.",
+    },
+  },
+  {
+    year: "2025",
+    title: {
+      es: "Pasantía en la Municipalidad de San Carlos",
+      en: "Internship at the San Carlos Municipality",
+    },
+    desc: {
+      es: "Modelado y automatización de procesos con BPM: Sayges y Bonisoft.",
+      en: "Process modeling and automation with BPM: Sayges and Bonisoft.",
     },
   },
   {
     year: "2025",
     title: { es: "Sistema de casa de cambio", en: "Exchange house system" },
     desc: {
-      es: "Primer sistema en producción con usuarios reales.",
-      en: "First production system with real users.",
+      es: "App de escritorio con C#, Avalonia y PostgreSQL.",
+      en: "Desktop app with C#, Avalonia and PostgreSQL.",
     },
   },
   {
-    year: "2025",
-    title: { es: "¿A cuánto está?", en: "How much is it?" },
+    year: "2026",
+    title: { es: "Proyectos web y mobile", en: "Web and mobile projects" },
     desc: {
-      es: "Web app pública, scraping, datos a escala.",
-      en: "Public web app, scraping, data at scale.",
-    },
-  },
-  {
-    year: "2025",
-    title: { es: "Control de Comida (mobile)", en: "Food Control (mobile)" },
-    desc: {
-      es: "Primera app móvil, React Native.",
-      en: "First mobile app, React Native.",
+      es: "¿A cuánto está?, MyBurgers POS y Peso Argentino.",
+      en: "¿A cuánto está?, MyBurgers POS and Peso Argentino.",
     },
   },
   {
@@ -467,37 +441,34 @@ export const TIMELINE = [
 export const PRINCIPLES = [
   {
     n: "01",
-    t: {
-      es: "El código se escribe una vez, se lee mil",
-      en: "Code is written once, read a thousand times",
-    },
+    t: { es: "Clean Architecture", en: "Clean Architecture" },
     d: {
-      es: "Prefiero código claro sobre código ingenioso. El próximo que lo lea — quizás yo — me lo agradece.",
-      en: "I prefer clear code over clever code. Whoever reads it next — maybe me — will thank me.",
+      es: "Separar el dominio de los detalles. Lo apliqué en el backend hexagonal de Peso Argentino.",
+      en: "Keep the domain apart from the details. I applied it in Peso Argentino's hexagonal backend.",
     },
   },
   {
     n: "02",
-    t: { es: "Entender antes de construir", en: "Understand before you build" },
+    t: { es: "POO y UML", en: "OOP and UML" },
     d: {
-      es: "El 80% del problema es entender qué se necesita. El otro 20% es escribir.",
-      en: "80% of the problem is understanding what's needed. The other 20% is writing.",
+      es: "Modelar antes de programar: clases, diagramas y responsabilidades claras.",
+      en: "Model before coding: classes, diagrams and clear responsibilities.",
     },
   },
   {
     n: "03",
-    t: { es: "Datos primero", en: "Data first" },
+    t: { es: "Scrum y metodologías ágiles", en: "Scrum and agile methods" },
     d: {
-      es: "Si el modelo de datos es correcto, el resto fluye. Si está mal, ningún framework lo salva.",
-      en: "If the data model is right, the rest flows. If it's wrong, no framework saves it.",
+      es: "Trabajar en iteraciones cortas y con el equipo, entregando de a poco.",
+      en: "Work in short iterations with the team, delivering in small steps.",
     },
   },
   {
     n: "04",
-    t: { es: "Mostrar el producto", en: "Ship the product" },
+    t: { es: "Documentar y automatizar", en: "Document and automate" },
     d: {
-      es: "Un proyecto terminado y en producción vale diez prototipos perfectos en la carpeta.",
-      en: "One finished and shipped project beats ten perfect prototypes sitting in a folder.",
+      es: "En mi pasantía documenté cada automatización con instructivos y reportes para asegurar la continuidad.",
+      en: "In my internship I documented every automation with guides and reports to keep operations running.",
     },
   },
 ];
@@ -530,25 +501,8 @@ export const UI = {
   sent: { es: "¡Enviado!", en: "Sent!" },
 };
 
-// Poné acá la URL del PDF (por ej. "/cv.pdf" si lo copiás a /public) y aparecen los botones de CV.
+// PDF del CV, servido desde /public.
 export const CV_URL = "/CV_Agustin_Luconi.pdf";
-
-export const ALSO_COMFORTABLE = [
-  "Jest",
-  "Playwright",
-  "GraphQL",
-  "tRPC",
-  "Zod",
-  "Zustand",
-  "Framer Motion",
-  "Stripe",
-  "AWS S3",
-  "Supabase",
-  "Socket.io",
-  "PM2",
-  "Nginx",
-  "Cloudflare",
-];
 
 export const TIMELINE_HASHES = [
   "a3f2b9e",

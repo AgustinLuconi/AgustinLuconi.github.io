@@ -52,15 +52,15 @@ function HomeHero() {
           </div>
           <h1 className="m-0 mb-6 font-mono text-6xl leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-8xl lg:text-[132px]">
             <span className="font-normal text-muted">{"> "}</span>
-            Agustin<br />
+            Agustín<br />
             <span className="glitch-hover text-green" data-text="Luconi">Luconi</span>
             <span className="blink-caret text-green" />
           </h1>
 
           <div className="mb-8 font-mono text-[13px] leading-[1.9] text-muted sm:text-sm">
-            <div>&nbsp;&nbsp;<span className="tok-prop">role</span>: <span className="tok-str">"fullstack_developer"</span>,</div>
-            <div>&nbsp;&nbsp;<span className="tok-prop">focus</span>: [<span className="tok-str">"frontend"</span>, <span className="tok-str">"backend"</span>, <span className="tok-str">"db"</span>, <span className="tok-str">"architecture"</span>, <span className="tok-str">"ui"</span>],</div>
-            <div>&nbsp;&nbsp;<span className="tok-prop">status</span>: <span className="tok-str">"available_for_work"</span>,</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">role</span>: <span className="tok-str">"junior_developer"</span>,</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">focus</span>: [<span className="tok-str">"web"</span>, <span className="tok-str">"mobile"</span>, <span className="tok-str">"backend"</span>, <span className="tok-str">"automation"</span>, <span className="tok-str">"ai"</span>],</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">status</span>: <span className="tok-str">"seeking_first_role"</span>,</div>
             <div>&nbsp;&nbsp;<span className="tok-prop">from</span>: <span className="tok-str">"Mendoza, Argentina"</span>,</div>
             <div>&nbsp;&nbsp;<span className="tok-prop">contact</span>: <span className="tok-fn">hire</span>() <span className="tok-comment">// press ⌘K or click below</span></div>
             <div>{"}"};</div>
@@ -89,10 +89,10 @@ function HomeHero() {
 
 function HomeStats() {
   const stats = [
-    { k: "Projects shipped", v: "4", c: "text-green" },
-    { k: "Years coding", v: "3+", c: "text-blue" },
-    { k: "Stack depth", v: "Full", c: "text-amber" },
-    { k: "Coffee/day", v: "∞", c: "text-pink" },
+    { k: "Projects", v: "4", c: "text-green" },
+    { k: "Coding since", v: "2021", c: "text-blue" },
+    { k: "Degree year", v: "3rd", c: "text-amber" },
+    { k: "Internship", v: "6 mo", c: "text-pink" },
   ];
   return (
     <section className="border-y border-line bg-bg2 px-4 py-10 sm:px-6 md:py-12 lg:px-12">
@@ -197,19 +197,14 @@ function HomeStackPreview() {
           </button>
         }
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {STACK.map((s, i) => (
           <Reveal key={s.cat} delay={i * 60} className="border border-line bg-bg p-5" style={{ "--c": s.color }}>
             <div className="mb-3.5 border-b border-line pb-2.5 font-mono text-[11px] text-(--c)">
               <span className="text-muted">[</span>{s.cat.toLowerCase()}<span className="text-muted">]</span>
             </div>
             {s.items.map((x) => (
-              <div key={x.n} className="flex items-center justify-between py-1.25 font-mono text-[13px]">
-                <span>{x.n}</span>
-                <span className="text-[10px] tracking-[1px] text-(--c)/60">
-                  {"●".repeat(x.lvl)}<span className="text-faint">{"○".repeat(5 - x.lvl)}</span>
-                </span>
-              </div>
+              <div key={x} className="py-1.25 font-mono text-[13px]">{x}</div>
             ))}
           </Reveal>
         ))}
