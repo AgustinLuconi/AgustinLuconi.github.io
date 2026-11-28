@@ -1,0 +1,107 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "./";
+
+@theme {
+  --color-bg: #0a0b0d;
+  --color-bg2: #13151a;
+  --color-bg3: #1a1d24;
+  --color-bg4: #22262f;
+  --color-fg: #e6e6e6;
+  --color-muted: rgba(230, 230, 230, 0.55);
+  --color-faint: rgba(230, 230, 230, 0.22);
+  --color-line: rgba(230, 230, 230, 0.08);
+  --color-line2: rgba(230, 230, 230, 0.14);
+  --color-green: #7cff6b;
+  --color-blue: #5eb4ff;
+  --color-purple: #c792ea;
+  --color-amber: #ffb86b;
+  --color-pink: #ff6bcb;
+  --color-red: #ff6b6b;
+
+  --font-mono: "JetBrains Mono", Menlo, monospace;
+  --font-sans: "Inter", -apple-system, sans-serif;
+
+  --animate-blink: blink 1s step-end infinite;
+  --animate-blink-slow: blink 2s step-end infinite;
+  --animate-fade-up: fade-up 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  --animate-fade-up-fast: fade-up 0.2s ease;
+  --animate-pulse-ring: pulse-ring 2s infinite;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 1s linear infinite;
+
+  @keyframes blink { 0%, 50% { opacity: 1 } 51%, 100% { opacity: 0 } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(124, 255, 107, 0.5) } 100% { box-shadow: 0 0 0 12px rgba(124, 255, 107, 0) } }
+  @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  @keyframes glitch-1 { 0%, 90%, 100% { transform: translate(0) } 92% { transform: translate(-2px, 1px) } 94% { transform: translate(2px, -1px) } 96% { transform: translate(-1px, 2px) } }
+  @keyframes glitch-2 { 0%, 90%, 100% { opacity: 0; transform: translate(0) } 92%, 96% { opacity: 0.7; transform: translate(2px, 0) } }
+}
+
+@layer base {
+  html, body, #root { @apply m-0 min-h-full bg-bg p-0 font-sans text-fg; }
+  html { scroll-behavior: auto; }
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(124, 255, 107, 0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(94, 180, 255, 0.035) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+  ::selection { @apply bg-green text-bg; }
+  button { @apply cursor-pointer; font-family: inherit; }
+  input, textarea {
+    @apply w-full border border-line bg-bg2 px-3.5 py-3 font-mono text-sm text-fg outline-none transition-colors focus:border-green;
+  }
+  textarea { @apply min-h-30 resize-y font-sans; }
+}
+
+@layer components {
+  .btn-primary { @apply inline-flex cursor-pointer items-center gap-2 border-0 bg-green px-4.5 py-2.75 font-mono text-[13px] font-semibold text-bg no-underline transition hover:-translate-y-px hover:brightness-115; }
+  .btn-ghost { @apply inline-flex cursor-pointer items-center gap-2 border border-line2 bg-transparent px-4 py-2.5 font-mono text-[13px] font-medium text-fg no-underline transition hover:border-green hover:bg-green/6; }
+  .pill { @apply inline-flex items-center gap-1.5 border border-line px-2.25 py-0.75 font-mono text-[10px] tracking-[0.5px] text-muted uppercase; }
+
+  .tok-kw { @apply text-purple; }
+  .tok-str { @apply text-green; }
+  .tok-num { @apply text-amber; }
+  .tok-fn { @apply text-blue; }
+  .tok-comment { @apply text-muted italic; }
+  .tok-prop { @apply text-pink; }
+  .tok-punct { @apply text-muted; }
+
+  .blink-caret::after { content: "_"; @apply animate-blink text-green; }
+
+  .glitch-hover { @apply relative inline-block; }
+  .glitch-hover::before, .glitch-hover::after { content: attr(data-text); @apply pointer-events-none absolute top-0 left-0 opacity-0; }
+  .glitch-hover:hover::before { @apply text-blue; animation: glitch-1 0.35s infinite; opacity: 0.85; }
+  .glitch-hover:hover::after { @apply text-pink; animation: glitch-2 0.35s infinite; }
+
+  .grid-bg {
+    @apply pointer-events-none absolute inset-0;
+    background-image: linear-gradient(rgba(230, 230, 230, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230, 230, 230, 0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+  }
+  .grid-lines { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); }
+
+  .cursor-dot { @apply pointer-events-none fixed z-9999 size-2 -translate-1/2 rounded-full bg-green mix-blend-difference transition-[width,height]; }
+  .cursor-ring { @apply pointer-events-none fixed z-9998 size-9 -translate-1/2 rounded-full border border-green/50 transition-[width,height,border-color] duration-300; }
+  .cursor-ring.hover { @apply size-14 border-green; }
+  @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+
+  .proj-card { @apply transition duration-300 hover:-translate-y-1 hover:border-green; }
+  .proj-card:hover .proj-preview { transform: scale(1.03); }
+  .proj-preview { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+  .nb::-webkit-scrollbar { width: 6px; height: 6px; }
+  .nb::-webkit-scrollbar-track { background: transparent; }
+  .nb::-webkit-scrollbar-thumb { background: rgba(230, 230, 230, 0.1); }
+
+  .reveal { @apply translate-y-5 opacity-0 transition duration-700; }
+  .reveal.in { @apply translate-y-0 opacity-100; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { @apply translate-y-0 opacity-100 transition-none; }
+    .animate-marquee, .animate-blink, .animate-pulse-ring { animation: none; }
+  }
+}

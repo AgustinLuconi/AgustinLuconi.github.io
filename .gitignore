@@ -1,5 +1,8 @@
+node_modules
+dist
 .thumbnail
 .design-canvas.state.json
+# fuentes originales del export de Claude Design (no se usan en el sitio)
 all-bundle.jsx
 data.jsx
 design-canvas.jsx
