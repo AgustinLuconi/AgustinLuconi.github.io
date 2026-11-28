@@ -299,6 +299,28 @@ export const PROJECTS = [
     shots: {
       desktop: "shots/peso-argentino-desktop.png",
       mobile: "shots/peso-argentino-mobile.png",
+      gallery: [
+        {
+          src: "shots/peso-argentino-mercados.webp",
+          es: "Mercados y renta fija: panel líder de BYMA con precio, variación, RSI y rango de 52 semanas.",
+          en: "Markets and fixed income: BYMA leading panel with price, change, RSI and 52-week range.",
+        },
+        {
+          src: "shots/peso-argentino-politico.webp",
+          es: "Análisis político: índices de gobernabilidad y radar de inversiones del RIGI.",
+          en: "Political analysis: governability indices and RIGI investment radar.",
+        },
+        {
+          src: "shots/peso-argentino-feed.webp",
+          es: "Intelligence Feed: noticias financieras con síntesis ejecutiva e impacto en los activos.",
+          en: "Intelligence Feed: financial news with an executive summary and asset impact.",
+        },
+        {
+          src: "shots/peso-argentino-arbitraje.webp",
+          es: "Herramientas: simuladores de canje cable y de arbitraje cripto con costo efectivo.",
+          en: "Tools: cable swap and crypto arbitrage simulators with effective cost.",
+        },
+      ],
     },
   },
 ];
