@@ -148,8 +148,8 @@ export const PROJECTS = [
     ],
     color: "#4A6FA5",
     hue: "#5eb4ff",
-    repo: "https://github.com/AgustinLuconi",
-    demo: null,
+    repo: "https://github.com/AgustinLuconi/A_Cuanto_Esta",
+    demo: "https://a-cuanto-esta-eight.vercel.app/",
   },
   {
     id: "control-comida",
