@@ -252,6 +252,57 @@ export const PROJECTS = [
     repo: "https://github.com/AgustinLuconi",
     demo: null,
   },
+  {
+    id: "peso-argentino",
+    num: "05",
+    title: "Peso Argentino",
+    year: "2025",
+    category: { es: "Herramienta de análisis", en: "Analysis tool" },
+    role: {
+      es: "Fullstack · Arquitectura · IA",
+      en: "Fullstack · Architecture · AI",
+    },
+    summary: {
+      es: "Monitor económico y financiero de Argentina: dólar en vivo, mercado de capitales, bonos soberanos y estadísticas del BCRA e INDEC.",
+      en: "Economic and financial monitor for Argentina: live dollar, capital markets, sovereign bonds and BCRA and INDEC statistics.",
+    },
+    problem: {
+      es: "Los datos macroeconómicos y financieros del país están repartidos entre muchas fuentes, y juntarlos para entender el panorama lleva tiempo.",
+      en: "The country's macroeconomic and financial data is spread across many sources, and putting it together to see the big picture takes time.",
+    },
+    solution: {
+      es: "Un solo panel con cotizaciones en vivo y datos oficiales, un copiloto con IA para consultarlos, reportes en PDF y un briefing diario por correo.",
+      en: "A single dashboard with live quotes and official data, an AI copilot to query it, PDF reports and a daily email briefing.",
+    },
+    stack: ["React", "TypeScript", "Tailwind CSS", "Vite", "Express", "Gemini"],
+    highlights: {
+      es: [
+        { t: "Dólar en vivo", d: "Cotizaciones actualizadas en tiempo real" },
+        {
+          t: "Mercado de capitales y bonos",
+          d: "Seguimiento de bonos soberanos",
+        },
+        { t: "Estadísticas oficiales", d: "Datos del BCRA y del INDEC" },
+        { t: "Copiloto con IA", d: "Consultas sobre los datos con Gemini" },
+      ],
+      en: [
+        { t: "Live dollar", d: "Real-time updated quotes" },
+        { t: "Capital markets & bonds", d: "Sovereign bond tracking" },
+        { t: "Official statistics", d: "BCRA and INDEC data" },
+        { t: "AI copilot", d: "Ask questions about the data with Gemini" },
+      ],
+    },
+    stats: [
+      { k: "Backend", v: "Hexagonal" },
+      { k: "AI", v: "Gemini" },
+      { k: "Reports", v: "PDF" },
+      { k: "Briefing", v: "Daily" },
+    ],
+    color: "#8E6BB0",
+    hue: "#c792ff",
+    repo: "https://github.com/AgustinLuconi/Peso_Argentino",
+    demo: "https://peso-argentino-delta.vercel.app/",
+  },
 ];
 
 export const STACK = [
