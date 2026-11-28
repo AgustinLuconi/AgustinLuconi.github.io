@@ -493,6 +493,7 @@ export const UI = {
   next: { es: "Siguiente", en: "Next" },
   viewCode: { es: "Ver código", en: "View code" },
   liveDemo: { es: "Demo en vivo", en: "Live demo" },
+  interactiveDemo: { es: "Demo interactiva", en: "Interactive demo" },
   name: { es: "Nombre", en: "Name" },
   message: { es: "Mensaje", en: "Message" },
   subject: { es: "Asunto", en: "Subject" },

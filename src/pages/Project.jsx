@@ -1,6 +1,10 @@
 import { PROJECTS, UI } from "../data";
 import { useRoute, useT } from "../context";
 import { Reveal } from "../components/ui";
+import CasaCambioDemo from "../demos/CasaCambioDemo";
+import BurgersDemo from "../demos/BurgersDemo";
+
+const DEMOS = { "casa-cambio": CasaCambioDemo, "myburgers-pos": BurgersDemo };
 
 const Dots = ({ size = "size-2.5" }) => (
   <>
@@ -18,6 +22,7 @@ export default function ProjectPage({ id }) {
   const { go } = useRoute();
   const t = useT();
   const p = PROJECTS.find((x) => x.id === id) || PROJECTS[0];
+  const Demo = DEMOS[p.id];
   const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
   return (
@@ -43,6 +48,13 @@ export default function ProjectPage({ id }) {
       {p.shots && (
         <Reveal delay={120} className="mt-8">
           <RealPreview project={p} />
+        </Reveal>
+      )}
+
+      {Demo && (
+        <Reveal delay={120} className="mt-8">
+          <Label>{`// ${t(UI.interactiveDemo).toLowerCase()}`}</Label>
+          <Demo key={p.id} />
         </Reveal>
       )}
 
