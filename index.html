@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>agustin.luconi // fullstack_developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #0a0b0d;
+    --bg2: #13151a;
+    --bg3: #1a1d24;
+    --bg4: #22262f;
+    --fg: #e6e6e6;
+    --muted: rgba(230,230,230,0.55);
+    --faint: rgba(230,230,230,0.22);
+    --line: rgba(230,230,230,0.08);
+    --line2: rgba(230,230,230,0.14);
+    --green: #7cff6b;
+    --blue: #5eb4ff;
+    --purple: #c792ea;
+    --amber: #ffb86b;
+    --pink: #ff6bcb;
+    --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  html, body, #root { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--fg); font-family: 'Inter', -apple-system, sans-serif; }
+  body {
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(124,255,107,0.04) 0%, transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(94,180,255,0.035) 0%, transparent 45%);
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--green); color: var(--bg); }
+  .mono { font-family: 'JetBrains Mono', 'Menlo', monospace; }
+  a { color: inherit; }
+  button { font-family: inherit; }
+
+  @keyframes blink { 0%,50% { opacity: 1 } 51%,100% { opacity: 0 } }
+  @keyframes scan { 0% { transform: translateY(-100%) } 100% { transform: translateY(100vh) } }
+  @keyframes glitch-1 { 0%,90%,100% { transform: translate(0) } 92% { transform: translate(-2px, 1px) } 94% { transform: translate(2px,-1px) } 96% { transform: translate(-1px, 2px) } }
+  @keyframes glitch-2 { 0%,90%,100% { opacity: 0; transform: translate(0) } 92%,96% { opacity: 0.7; transform: translate(2px, 0) } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } }
+  @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(124,255,107,0.5) } 100% { box-shadow: 0 0 0 12px rgba(124,255,107,0) } }
+  @keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+  @keyframes float-y { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes spin-slow { to { transform: rotate(360deg) } }
+
+  .blink-caret::after { content: '_'; animation: blink 1s step-end infinite; color: var(--green); }
+  .scanline { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 0%, rgba(124,255,107,0.04) 50%, transparent 100%); height: 120px; animation: scan 6s linear infinite; }
+  .grid-bg { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(230,230,230,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(230,230,230,0.05) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%); }
+
+  .glitch-hover { position: relative; display: inline-block; }
+  .glitch-hover::before, .glitch-hover::after { content: attr(data-text); position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+  .glitch-hover:hover::before { color: var(--blue); animation: glitch-1 0.35s infinite; opacity: 0.85; }
+  .glitch-hover:hover::after { color: var(--pink); animation: glitch-2 0.35s infinite; }
+
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.5px; color: var(--muted); text-transform: uppercase; }
+  .btn-primary { background: var(--green); color: var(--bg); padding: 11px 18px; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer; transition: filter 0.15s, transform 0.15s; }
+  .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid var(--line2); color: var(--fg); padding: 10px 17px; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; background: transparent; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+  .btn-ghost:hover { border-color: var(--green); background: rgba(124,255,107,0.06); }
+
+  /* Syntax highlighting tokens */
+  .tok-kw { color: var(--purple); }
+  .tok-str { color: var(--green); }
+  .tok-num { color: var(--amber); }
+  .tok-fn { color: var(--blue); }
+  .tok-comment { color: var(--muted); font-style: italic; }
+  .tok-prop { color: var(--pink); }
+  .tok-punct { color: var(--muted); }
+
+  /* Cursor */
+  .cursor-dot { position: fixed; pointer-events: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); mix-blend-mode: difference; z-index: 9999; transform: translate(-50%,-50%); transition: width 0.2s, height 0.2s, background 0.2s; }
+  .cursor-ring { position: fixed; pointer-events: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(124,255,107,0.5); z-index: 9998; transform: translate(-50%,-50%); transition: width 0.3s, height 0.3s, border-color 0.3s, transform 0.1s; }
+  .cursor-ring.hover { width: 56px; height: 56px; border-color: var(--green); }
+  @media (pointer: coarse) { .cursor-dot, .cursor-ring { display: none; } }
+
+  /* Project card hover */
+  .proj-card { transition: transform 0.3s cubic-bezier(.2,.7,.3,1), border-color 0.3s; }
+  .proj-card:hover { transform: translateY(-4px); border-color: var(--green); }
+  .proj-card:hover .proj-preview { transform: scale(1.03); }
+  .proj-preview { transition: transform 0.5s cubic-bezier(.2,.7,.3,1); }
+
+  /* Command palette */
+  .cmd-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); z-index: 1000; display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; animation: fade-up 0.2s ease; }
+  .cmd-box { width: 640px; max-width: 92vw; background: var(--bg2); border: 1px solid var(--line2); box-shadow: 0 24px 80px rgba(0,0,0,0.6); overflow: hidden; font-family: 'JetBrains Mono', monospace; }
+  .cmd-input { width: 100%; background: transparent; border: none; padding: 18px 20px; color: var(--fg); font-size: 16px; font-family: inherit; outline: none; border-bottom: 1px solid var(--line); }
+  .cmd-item { display: flex; align-items: center; gap: 12px; padding: 10px 20px; cursor: pointer; font-size: 14px; border-left: 2px solid transparent; }
+  .cmd-item.active { background: var(--bg3); border-left-color: var(--green); }
+  .cmd-item .icon { color: var(--green); width: 18px; }
+  .cmd-item .kbd { margin-left: auto; color: var(--muted); font-size: 11px; }
+
+  /* Tweaks panel */
+  .tweaks-panel { position: fixed; bottom: 20px; right: 20px; z-index: 900; background: var(--bg2); border: 1px solid var(--line2); padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; min-width: 220px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); }
+
+  /* Marquee */
+  .marquee { overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-block; animation: marquee 40s linear infinite; }
+
+  /* ASCII */
+  .ascii { font-family: 'JetBrains Mono', monospace; white-space: pre; line-height: 1; font-size: 11px; color: rgba(230,230,230,0.25); user-select: none; }
+
+  /* Inputs */
+  input, textarea { font-family: 'JetBrains Mono', monospace; background: var(--bg2); border: 1px solid var(--line); color: var(--fg); padding: 12px 14px; font-size: 14px; outline: none; width: 100%; transition: border-color 0.15s; }
+  input:focus, textarea:focus { border-color: var(--green); }
+  textarea { resize: vertical; min-height: 120px; font-family: 'Inter', sans-serif; }
+
+  /* No-scrollbar utility for terminal areas */
+  .nb::-webkit-scrollbar { width: 6px; }
+  .nb::-webkit-scrollbar-track { background: transparent; }
+  .nb::-webkit-scrollbar-thumb { background: rgba(230,230,230,0.1); }
+
+  /* Page transitions */
+  .page-enter { animation: fade-up 0.4s cubic-bezier(.2,.7,.3,1) both; }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+// ============================================================
+// DATA
+// ============================================================
+const AGUSTIN = {
+  name: "Agustin Luconi",
+  handle: "agustin.luconi",
+  email: "agusluconi06@gmail.com",
+  linkedin: "linkedin.com/in/agustin-luconi",
+  linkedinUrl: "https://www.linkedin.com/in/agustin-luconi",
+  github: "github.com/AgustinLuconi",
+  githubUrl: "https://github.com/AgustinLuconi",
+  location: "Mendoza, AR",
+  tz: "GMT-3",
+};
+
+const PROJECTS = [
+  {
+    id: "casa-cambio", num: "01", title: "Sistema Casa de Cambio", year: "2025",
+    category: { es: "Sistema interno · ERP", en: "Internal system · ERP" },
+    role: { es: "Fullstack · Arquitectura · UI", en: "Fullstack · Architecture · UI" },
+    summary: {
+      es: "Plataforma completa para gestionar las operaciones diarias de una casa de cambio: compra/venta multi-divisa, cuentas de clientes, arqueo y reportes.",
+      en: "Full platform for managing daily operations of an exchange house: multi-currency buy/sell, client accounts, cash closing and reports.",
+    },
+    problem: {
+      es: "La operación se manejaba con planillas de Excel y cuadernos. Errores de arqueo, información perdida, imposible auditar.",
+      en: "Operations were handled with spreadsheets and notebooks. Balancing errors, lost info, impossible to audit.",
+    },
+    solution: {
+      es: "Un sistema de doble entrada con trazabilidad total, multi-usuario, multi-divisa y reportes en tiempo real.",
+      en: "A double-entry system with full traceability, multi-user, multi-currency and real-time reports.",
+    },
+    stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Tailwind", "Docker"],
+    highlights: {
+      es: [
+        { t: "Multi-divisa en tiempo real", d: "USD, EUR, BRL, CLP con cotizaciones actualizadas" },
+        { t: "Arqueo automatizado", d: "Cierre de caja diario con diferencias auditadas" },
+        { t: "Trazabilidad completa", d: "Cada operación registrada con usuario, IP y timestamp" },
+        { t: "Reportes en vivo", d: "Dashboard del dueño con métricas del día" },
+      ],
+      en: [
+        { t: "Real-time multi-currency", d: "USD, EUR, BRL, CLP with live rates" },
+        { t: "Automated closing", d: "Daily cash closing with audited differences" },
+        { t: "Full audit trail", d: "Every op logged with user, IP and timestamp" },
+        { t: "Live reports", d: "Owner dashboard with today's metrics" },
+      ],
+    },
+    stats: [
+      { k: "OPS/day", v: "~450" },
+      { k: "Currencies", v: "4" },
+      { k: "Users", v: "8" },
+      { k: "Uptime", v: "99.9%" },
+    ],
+    color: "#D4A574",
+    hue: "#ffb86b",
+    repo: "https://github.com/AgustinLuconi", // placeholder
+    demo: null,
+  },
+  {
+    id: "a-cuanto-esta", num: "02", title: "¿A cuánto está?", year: "2025",
+    category: { es: "Web app pública", en: "Public web app" },
+    role: { es: "Fullstack · Producto · Scraping", en: "Fullstack · Product · Scraping" },
+    summary: {
+      es: "Comparador de precios de supermercados y mayoristas con seguimiento histórico de inflación y cotización del dólar.",
+      en: "Price comparator for supermarkets and wholesalers with historical inflation and dollar tracking.",
+    },
+    problem: {
+      es: "En Argentina los precios cambian cada semana. Compará 3 supermercados y no sabés cuánto subió tu canasta mes a mes.",
+      en: "In Argentina prices change every week. Compare 3 supermarkets and you don't know how much your basket went up month to month.",
+    },
+    solution: {
+      es: "Scraping diario normalizado por SKU, índice de inflación sobre una canasta editable, gráficos de histórico del dólar.",
+      en: "Daily scraping normalized by SKU, inflation index on an editable basket, historical dollar charts.",
+    },
+    stack: ["Next.js", "TypeScript", "Python", "PostgreSQL", "Recharts", "Tailwind", "Vercel"],
+    highlights: {
+      es: [
+        { t: "Scraping diario", d: "10+ fuentes normalizadas en una misma base" },
+        { t: "Índice de inflación propio", d: "Canasta editable por usuario" },
+        { t: "Histórico del dólar", d: "Blue, MEP, CCL, oficial — todos los cierres" },
+        { t: "Alertas de precio", d: "Email cuando un producto cambia >10%" },
+      ],
+      en: [
+        { t: "Daily scraping", d: "10+ sources normalized in one DB" },
+        { t: "Custom inflation index", d: "User-editable basket" },
+        { t: "Dollar historical", d: "Blue, MEP, CCL, official — all closes" },
+        { t: "Price alerts", d: "Email when a product changes >10%" },
+      ],
+    },
+    stats: [
+      { k: "Sources", v: "10+" },
+      { k: "SKUs", v: "~3.2k" },
+      { k: "Users", v: "~800" },
+      { k: "Data points", v: "1M+" },
+    ],
+    color: "#4A6FA5",
+    hue: "#5eb4ff",
+    repo: "https://github.com/AgustinLuconi",
+    demo: "#",
+  },
+  {
+    id: "control-comida", num: "03", title: "Control de Comida", year: "2025",
+    category: { es: "App móvil + web", en: "Mobile + web app" },
+    role: { es: "Fullstack · UX · Mobile", en: "Fullstack · UX · Mobile" },
+    summary: {
+      es: "Stock, ventas, recetas y costeo para comercios de comida. Móvil offline-first + web sincronizadas.",
+      en: "Stock, sales, recipes and costing for food businesses. Offline-first mobile + synced web.",
+    },
+    problem: {
+      es: "Un comercio de comida no sabe cuál es su margen real. Pierde plata en mermas, no sabe qué reponer.",
+      en: "A food business doesn't know its real margin. Loses money on waste, doesn't know what to restock.",
+    },
+    solution: {
+      es: "Recetas con costeo automático, stock que se descuenta en cada venta, alertas de reposición.",
+      en: "Recipes with auto-costing, stock that deducts on every sale, restock alerts.",
+    },
+    stack: ["React Native", "Next.js", "TypeScript", "PostgreSQL", "Prisma", "Node.js", "Expo"],
+    highlights: {
+      es: [
+        { t: "Offline-first", d: "La cocina no siempre tiene internet" },
+        { t: "Costeo automático", d: "Cambiás un insumo, se recalcula todo" },
+        { t: "Sync móvil/web", d: "Mozos en el teléfono, dueño en la PC" },
+        { t: "Alertas de stock", d: "Push notification cuando falta algo" },
+      ],
+      en: [
+        { t: "Offline-first", d: "Kitchens don't always have wifi" },
+        { t: "Auto costing", d: "Change one ingredient, all recipes recompute" },
+        { t: "Mobile/web sync", d: "Waiters on phones, owner on PC" },
+        { t: "Stock alerts", d: "Push notifications when low" },
+      ],
+    },
+    stats: [
+      { k: "Platforms", v: "iOS/And/Web" },
+      { k: "Recipes", v: "Unlimited" },
+      { k: "Offline", v: "Full" },
+      { k: "Sync", v: "Real-time" },
+    ],
+    color: "#6B8E4E",
+    hue: "#7cff6b",
+    repo: "https://github.com/AgustinLuconi",
+    demo: null,
+  },
+  {
+    id: "stock-control", num: "04", title: "Stock Control App", year: "2024",
+    category: { es: "Herramienta de análisis", en: "Analysis tool" },
+    role: { es: "Fullstack · Data viz", en: "Fullstack · Data viz" },
+    summary: {
+      es: "Watchlists de acciones, comparativas y análisis técnico con indicadores en vivo.",
+      en: "Stock watchlists, comparisons and technical analysis with live indicators.",
+    },
+    problem: {
+      es: "Las plataformas gratis tienen UI saturada. Quería algo limpio para monitorear pocos activos bien.",
+      en: "Free platforms have cluttered UI. I wanted something clean to monitor a few assets well.",
+    },
+    solution: {
+      es: "Watchlists personales, comparación lado a lado, cálculo de indicadores del lado del cliente.",
+      en: "Personal watchlists, side-by-side comparison, client-side indicator calc.",
+    },
+    stack: ["React", "TypeScript", "D3.js", "Node.js", "Redis", "Express"],
+    highlights: {
+      es: [
+        { t: "Datos en vivo", d: "WebSocket a múltiples proveedores" },
+        { t: "Indicadores técnicos", d: "SMA, EMA, RSI, MACD, Bollinger" },
+        { t: "Comparación multi-activo", d: "Hasta 8 tickers superpuestos" },
+        { t: "Exportable", d: "CSV, PNG, JSON de cualquier vista" },
+      ],
+      en: [
+        { t: "Live data", d: "WebSocket to multiple providers" },
+        { t: "Technical indicators", d: "SMA, EMA, RSI, MACD, Bollinger" },
+        { t: "Multi-asset compare", d: "Up to 8 overlaid tickers" },
+        { t: "Exportable", d: "CSV, PNG, JSON of any view" },
+      ],
+    },
+    stats: [
+      { k: "Indicators", v: "12" },
+      { k: "Providers", v: "3" },
+      { k: "Tickers", v: "~200" },
+      { k: "Latency", v: "<300ms" },
+    ],
+    color: "#C44536",
+    hue: "#ff6b6b",
+    repo: "https://github.com/AgustinLuconi",
+    demo: null,
+  },
+];
+
+const STACK = [
+  { cat: "Frontend", color: "var(--green)", items: [
+    { n: "React", lvl: 5 }, { n: "Next.js", lvl: 5 }, { n: "TypeScript", lvl: 5 },
+    { n: "Tailwind", lvl: 5 }, { n: "React Native", lvl: 4 },
+  ]},
+  { cat: "Backend", color: "var(--blue)", items: [
+    { n: "Node.js", lvl: 5 }, { n: "Express", lvl: 5 }, { n: "Python", lvl: 4 },
+    { n: "REST APIs", lvl: 5 }, { n: "WebSockets", lvl: 4 },
+  ]},
+  { cat: "Database", color: "var(--amber)", items: [
+    { n: "PostgreSQL", lvl: 5 }, { n: "Prisma", lvl: 5 }, { n: "Redis", lvl: 4 },
+    { n: "SQL", lvl: 5 },
+  ]},
+  { cat: "Design", color: "var(--pink)", items: [
+    { n: "Figma", lvl: 5 }, { n: "UI Design", lvl: 5 }, { n: "Design Systems", lvl: 4 },
+  ]},
+  { cat: "DevOps", color: "var(--purple)", items: [
+    { n: "Git", lvl: 5 }, { n: "Docker", lvl: 4 }, { n: "Linux", lvl: 4 },
+    { n: "Vercel", lvl: 5 }, { n: "CI/CD", lvl: 4 },
+  ]},
+];
+
+const SERVICES = [
+  { id: "fullstack", icon: "◆", color: "var(--green)", title: { es: "Desarrollo fullstack", en: "Fullstack development" }, desc: { es: "Producto completo — DB, API, frontend e interfaz — con arquitectura pensada para escalar.", en: "End-to-end product — DB, API, frontend and UI — with architecture built to scale." }},
+  { id: "systems", icon: "▲", color: "var(--blue)", title: { es: "Sistemas internos", en: "Internal systems" }, desc: { es: "Paneles, ERPs a medida, inventario. Herramientas que reemplazan planillas de Excel.", en: "Dashboards, custom ERPs, inventory. Tools that replace spreadsheets." }},
+  { id: "interfaces", icon: "●", color: "var(--pink)", title: { es: "Diseño de interfaces", en: "Interface design" }, desc: { es: "Diseño e implementación: wireframes, prototipos, sistemas y código listo para producción.", en: "Design and implementation: wireframes, prototypes, systems and production-ready code." }},
+  { id: "data", icon: "■", color: "var(--amber)", title: { es: "Datos y APIs", en: "Data & APIs" }, desc: { es: "Integraciones, scraping, pipelines y APIs propias. Normalización y visualización.", en: "Integrations, scraping, pipelines and custom APIs. Normalization and viz." }},
+];
+
+const TIMELINE = [
+  { year: "2024", title: { es: "Primer proyecto real", en: "First real project" }, desc: { es: "Stock Control App — arranco con análisis financiero.", en: "Stock Control App — started with financial analysis." } },
+  { year: "2025", title: { es: "Sistema de casa de cambio", en: "Exchange house system" }, desc: { es: "Primer sistema en producción con usuarios reales.", en: "First production system with real users." } },
+  { year: "2025", title: { es: "¿A cuánto está?", en: "How much is it?" }, desc: { es: "Web app pública, scraping, datos a escala.", en: "Public web app, scraping, data at scale." } },
+  { year: "2025", title: { es: "Control de Comida (mobile)", en: "Food Control (mobile)" }, desc: { es: "Primera app móvil, React Native.", en: "First mobile app, React Native." } },
+  { year: "2026", title: { es: "Buscando primer rol", en: "Looking for first role" }, desc: { es: "Listo para sumarme a un equipo.", en: "Ready to join a team." } },
+];
+
+const PRINCIPLES = [
+  { n: "01", t: { es: "El código se escribe una vez, se lee mil", en: "Code is written once, read a thousand times" }, d: { es: "Prefiero código claro sobre código ingenioso. El próximo que lo lea — quizás yo — me lo agradece.", en: "I prefer clear code over clever code. Whoever reads it next — maybe me — will thank me." }},
+  { n: "02", t: { es: "Entender antes de construir", en: "Understand before you build" }, d: { es: "El 80% del problema es entender qué se necesita. El otro 20% es escribir.", en: "80% of the problem is understanding what's needed. The other 20% is writing." }},
+  { n: "03", t: { es: "Datos primero", en: "Data first" }, d: { es: "Si el modelo de datos es correcto, el resto fluye. Si está mal, ningún framework lo salva.", en: "If the data model is right, the rest flows. If it's wrong, no framework saves it." }},
+  { n: "04", t: { es: "Mostrar el producto", en: "Ship the product" }, d: { es: "Un proyecto terminado y en producción vale diez prototipos perfectos en la carpeta.", en: "One finished and shipped project beats ten perfect prototypes sitting in a folder." }},
+];
+
+const UI = {
+  navHome: { es: "Inicio", en: "Home" },
+  navAbout: { es: "Sobre mí", en: "About" },
+  navWork: { es: "Proyectos", en: "Work" },
+  navStack: { es: "Stack", en: "Stack" },
+  navServices: { es: "Servicios", en: "Services" },
+  navContact: { es: "Contacto", en: "Contact" },
+  cta: { es: "Trabajemos juntos", en: "Let's work together" },
+  downloadCV: { es: "Descargar CV", en: "Download CV" },
+  viewProject: { es: "Ver proyecto", en: "View project" },
+  back: { es: "Volver", en: "Back" },
+  overview: { es: "Resumen", en: "Overview" },
+  highlights: { es: "Destacados", en: "Highlights" },
+  problem: { es: "El problema", en: "The problem" },
+  solution: { es: "La solución", en: "The solution" },
+  stats: { es: "Métricas", en: "Metrics" },
+  stack: { es: "Stack técnico", en: "Tech stack" },
+  next: { es: "Siguiente", en: "Next" },
+  viewCode: { es: "Ver código", en: "View code" },
+  liveDemo: { es: "Demo en vivo", en: "Live demo" },
+  name: { es: "Nombre", en: "Name" },
+  message: { es: "Mensaje", en: "Message" },
+  subject: { es: "Asunto", en: "Subject" },
+  send: { es: "Enviar", en: "Send" },
+  sending: { es: "Enviando...", en: "Sending..." },
+  sent: { es: "¡Enviado!", en: "Sent!" },
+};
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// CORE HOOKS & COMPONENTS
+// ============================================================
+const LangCtx = React.createContext({ lang: "es", setLang: () => {} });
+const RouteCtx = React.createContext({ route: { page: "home" }, go: () => {} });
+
+function useT() {
+  const { lang } = React.useContext(LangCtx);
+  return (obj) => !obj ? "" : (typeof obj === "string" ? obj : (obj[lang] ?? obj.es ?? ""));
+}
+
+function useRoute() { return React.useContext(RouteCtx); }
+
+function Reveal({ children, delay = 0, as: Tag = "div", style = {}, ...rest }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    if (!ref.current) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, []);
+  return <Tag ref={ref} className="reveal" style={{ transitionDelay: `${delay}ms`, ...style }} {...rest}>{children}</Tag>;
+}
+
+function CustomCursor() {
+  const dotRef = React.useRef(null);
+  const ringRef = React.useRef(null);
+  React.useEffect(() => {
+    let rx = 0, ry = 0, dx = 0, dy = 0;
+    const move = (e) => {
+      dx = e.clientX; dy = e.clientY;
+      if (dotRef.current) {
+        dotRef.current.style.left = dx + "px";
+        dotRef.current.style.top = dy + "px";
+      }
+      const t = e.target.closest("a, button, [data-cursor-hover]");
+      if (ringRef.current) ringRef.current.classList.toggle("hover", !!t);
+    };
+    const raf = () => {
+      rx += (dx - rx) * 0.18; ry += (dy - ry) * 0.18;
+      if (ringRef.current) {
+        ringRef.current.style.left = rx + "px";
+        ringRef.current.style.top = ry + "px";
+      }
+      requestAnimationFrame(raf);
+    };
+    window.addEventListener("mousemove", move);
+    requestAnimationFrame(raf);
+    return () => window.removeEventListener("mousemove", move);
+  }, []);
+  return (<>
+    <div ref={ringRef} className="cursor-ring" />
+    <div ref={dotRef} className="cursor-dot" />
+  </>);
+}
+
+function Typewriter({ text, speed = 50, onDone }) {
+  const [out, setOut] = React.useState("");
+  React.useEffect(() => {
+    setOut(""); let i = 0;
+    const iv = setInterval(() => {
+      i++; setOut(text.slice(0, i));
+      if (i >= text.length) { clearInterval(iv); onDone?.(); }
+    }, speed);
+    return () => clearInterval(iv);
+  }, [text, speed]);
+  return <>{out}</>;
+}
+
+// Syntax-highlighted code block
+function Code({ children, lang = "js" }) {
+  const highlight = (line) => {
+    // Very simple tokenizer
+    const rules = [
+      [/(\/\/.*$)/g, "tok-comment"],
+      [/(".*?"|'.*?'|`.*?`)/g, "tok-str"],
+      [/\b(const|let|var|function|return|import|export|from|async|await|if|else|for|while|class|new|this|null|undefined|true|false|typeof|in|of)\b/g, "tok-kw"],
+      [/\b(\d+(?:\.\d+)?)\b/g, "tok-num"],
+      [/\b([a-zA-Z_$][\w$]*)(?=\()/g, "tok-fn"],
+      [/([{}()\[\];,.])/g, "tok-punct"],
+    ];
+    // Apply as spans by rebuilding
+    const parts = [{ s: line, c: null }];
+    rules.forEach(([re, cls]) => {
+      for (let i = 0; i < parts.length; i++) {
+        const p = parts[i];
+        if (p.c) continue;
+        const matches = [...p.s.matchAll(re)];
+        if (!matches.length) continue;
+        const repl = [];
+        let last = 0;
+        matches.forEach((m) => {
+          if (m.index > last) repl.push({ s: p.s.slice(last, m.index), c: null });
+          repl.push({ s: m[0], c: cls });
+          last = m.index + m[0].length;
+        });
+        if (last < p.s.length) repl.push({ s: p.s.slice(last), c: null });
+        parts.splice(i, 1, ...repl);
+        i += repl.length - 1;
+      }
+    });
+    return parts.map((p, i) => p.c ? <span key={i} className={p.c}>{p.s}</span> : <React.Fragment key={i}>{p.s}</React.Fragment>);
+  };
+  const lines = String(children).split("\n");
+  return (
+    <pre className="mono" style={{ margin: 0, fontSize: 13, lineHeight: 1.75, overflow: "auto" }}>
+      {lines.map((l, i) => (
+        <div key={i} style={{ display: "flex", gap: 16 }}>
+          <span style={{ color: "var(--faint)", userSelect: "none", minWidth: 24, textAlign: "right" }}>{i + 1}</span>
+          <span style={{ flex: 1 }}>{highlight(l) || "\u00a0"}</span>
+        </div>
+      ))}
+    </pre>
+  );
+}
+
+// ASCII art background
+const ASCII_ART = `
+     ╔═══════════════════════════════════════╗
+     ║   ▄▀█ █░░   █▀▀ █░█ █░░ █░░ █▀ ▀█▀ ▄▀█   ║
+     ║   █▀█ █▄▄   █▀░ █▄█ █▄▄ █▄▄ ▄█ ░█░ █▀█   ║
+     ╚═══════════════════════════════════════╝
+             { react · node · postgres }
+                    ◆ ◆ ◆ ◆
+`;
+
+function AsciiFloat({ style = {} }) {
+  return <pre className="ascii" style={{ position: "absolute", pointerEvents: "none", ...style }}>{ASCII_ART}</pre>;
+}
+
+// Lang toggle
+function LangToggle({ compact }) {
+  const { lang, setLang } = React.useContext(LangCtx);
+  return (
+    <div style={{ display: "inline-flex", border: "1px solid var(--line)", padding: 2, fontFamily: "'JetBrains Mono',monospace", fontSize: 10, fontWeight: 600, letterSpacing: 0.5 }}>
+      {["es", "en"].map((l) => (
+        <button key={l} onClick={() => setLang(l)} style={{
+          border: "none", background: lang === l ? "var(--green)" : "transparent",
+          color: lang === l ? "var(--bg)" : "var(--muted)", padding: "4px 8px", cursor: "pointer", textTransform: "uppercase",
+        }}>{l}</button>
+      ))}
+    </div>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// NAV + COMMAND PALETTE
+// ============================================================
+function Nav({ onOpenCmd }) {
+  const { route, go } = useRoute();
+  const t = useT();
+  const items = [
+    { k: "home", label: UI.navHome, num: "00" },
+    { k: "about", label: UI.navAbout, num: "01" },
+    { k: "work", label: UI.navWork, num: "02" },
+    { k: "stack", label: UI.navStack, num: "03" },
+    { k: "contact", label: UI.navContact, num: "04" },
+  ];
+  return (
+    <nav style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(10,11,13,0.85)", backdropFilter: "blur(12px)", padding: "14px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--line)" }}>
+      <button onClick={() => go({ page: "home" })} style={{ border: "none", background: "transparent", cursor: "pointer", display: "flex", alignItems: "center", gap: 10, color: "var(--fg)", fontFamily: "'JetBrains Mono',monospace", fontSize: 14, fontWeight: 700 }}>
+        <span style={{ color: "var(--green)", animation: "blink 2s step-end infinite" }}>▊</span>
+        <span className="glitch-hover" data-text="agustin.luconi">agustin<span style={{ color: "var(--muted)" }}>.</span>luconi</span>
+      </button>
+      <div style={{ display: "flex", gap: 24, fontFamily: "'JetBrains Mono',monospace", fontSize: 12 }}>
+        {items.map((item) => (
+          <button key={item.k} onClick={() => go({ page: item.k })} style={{ border: "none", background: "transparent", cursor: "pointer", color: route.page === item.k ? "var(--green)" : "var(--fg)", padding: 0 }}>
+            <span style={{ color: "var(--muted)" }}>{item.num}.</span> {t(item.label).toLowerCase()}
+          </button>
+        ))}
+      </div>
+      <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+        <button onClick={onOpenCmd} style={{ border: "1px solid var(--line)", background: "var(--bg2)", color: "var(--muted)", padding: "5px 10px", fontFamily: "'JetBrains Mono',monospace", fontSize: 11, cursor: "pointer", display: "flex", alignItems: "center", gap: 8 }}>
+          <span style={{ color: "var(--green)" }}>⌘</span> K
+        </button>
+        <LangToggle />
+        <button onClick={() => go({ page: "contact" })} className="btn-primary" style={{ padding: "7px 12px", fontSize: 11 }}>
+          <span>$</span> hire_me
+        </button>
+      </div>
+    </nav>
+  );
+}
+
+function CommandPalette({ open, onClose }) {
+  const { go } = useRoute();
+  const { lang, setLang } = React.useContext(LangCtx);
+  const [q, setQ] = React.useState("");
+  const [idx, setIdx] = React.useState(0);
+  const inputRef = React.useRef(null);
+
+  const cmds = React.useMemo(() => [
+    { icon: "⌂", label: "Go to Home", hint: "g h", action: () => go({ page: "home" }) },
+    { icon: "◆", label: "About me", hint: "g a", action: () => go({ page: "about" }) },
+    { icon: "▲", label: "Projects", hint: "g w", action: () => go({ page: "work" }) },
+    { icon: "■", label: "Tech stack", hint: "g s", action: () => go({ page: "stack" }) },
+    { icon: "✉", label: "Contact", hint: "g c", action: () => go({ page: "contact" }) },
+    ...PROJECTS.map((p) => ({ icon: "→", label: `Open: ${p.title}`, hint: p.num, action: () => go({ page: "project", id: p.id }) })),
+    { icon: "⌥", label: `Switch to ${lang === "es" ? "English" : "Español"}`, hint: "l", action: () => setLang(lang === "es" ? "en" : "es") },
+    { icon: "↗", label: "Open GitHub", hint: "gh", action: () => window.open(AGUSTIN.githubUrl, "_blank") },
+    { icon: "↗", label: "Open LinkedIn", hint: "li", action: () => window.open(AGUSTIN.linkedinUrl, "_blank") },
+    { icon: "@", label: "Copy email", hint: "e", action: () => { navigator.clipboard?.writeText(AGUSTIN.email); } },
+  ], [lang]);
+
+  const filtered = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
+
+  React.useEffect(() => {
+    if (open) { setQ(""); setIdx(0); setTimeout(() => inputRef.current?.focus(), 50); }
+  }, [open]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowDown") { e.preventDefault(); setIdx((i) => Math.min(i + 1, filtered.length - 1)); }
+      if (e.key === "ArrowUp") { e.preventDefault(); setIdx((i) => Math.max(i - 1, 0)); }
+      if (e.key === "Enter") { filtered[idx]?.action(); onClose(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, idx, filtered]);
+
+  if (!open) return null;
+  return (
+    <div className="cmd-overlay" onClick={onClose}>
+      <div className="cmd-box" onClick={(e) => e.stopPropagation()}>
+        <input ref={inputRef} className="cmd-input" placeholder="Type a command..." value={q} onChange={(e) => { setQ(e.target.value); setIdx(0); }} />
+        <div style={{ maxHeight: 400, overflowY: "auto" }} className="nb">
+          {filtered.length === 0 && <div style={{ padding: 20, color: "var(--muted)", fontSize: 13 }}>No results</div>}
+          {filtered.map((c, i) => (
+            <div key={i} className={"cmd-item" + (i === idx ? " active" : "")} onClick={() => { c.action(); onClose(); }} onMouseEnter={() => setIdx(i)}>
+              <span className="icon">{c.icon}</span>
+              <span>{c.label}</span>
+              <span className="kbd">{c.hint}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ padding: "10px 20px", borderTop: "1px solid var(--line)", display: "flex", gap: 16, fontSize: 10, color: "var(--muted)" }}>
+          <span><span style={{ color: "var(--green)" }}>↑↓</span> navigate</span>
+          <span><span style={{ color: "var(--green)" }}>↵</span> select</span>
+          <span><span style={{ color: "var(--green)" }}>esc</span> close</span>
+          <span style={{ marginLeft: "auto" }}>{filtered.length} results</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// HOME PAGE
+// ============================================================
+function HomePage() {
+  const { go } = useRoute();
+  const t = useT();
+  return (
+    <div className="page-enter">
+      <HomeHero />
+      <HomeStats />
+      <HomeWork />
+      <HomePhilosophy />
+      <HomeTimeline />
+      <HomeStackPreview />
+      <HomeServices />
+      <HomeCTA />
+    </div>
+  );
+}
+
+function HomeHero() {
+  const { go } = useRoute();
+  const t = useT();
+  return (
+    <section style={{ padding: "64px 48px 48px", position: "relative", overflow: "hidden", minHeight: 680 }}>
+      <div className="grid-bg" />
+      <AsciiFloat style={{ top: 40, right: 40, fontSize: 10, opacity: 0.5 }} />
+      <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: "var(--muted)", display: "flex", gap: 16, marginBottom: 40, position: "relative", alignItems: "center" }}>
+        <span style={{ color: "var(--green)", animation: "pulse-ring 2s infinite", borderRadius: "50%", background: "var(--green)", width: 8, height: 8 }} />
+        <span>system.online</span>
+        <span style={{ color: "var(--faint)" }}>//</span>
+        <span>{AGUSTIN.location} · {AGUSTIN.tz}</span>
+        <span style={{ color: "var(--faint)" }}>//</span>
+        <LiveClock />
+        <span style={{ marginLeft: "auto", color: "var(--green)" }}>&gt; ready_for_hire</span>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 440px", gap: 56, position: "relative" }}>
+        <div>
+          <div className="mono" style={{ fontSize: 13, color: "var(--muted)", marginBottom: 16 }}>
+            <span className="tok-kw">const</span> <span className="tok-fn">developer</span> = {"{"}
+          </div>
+          <h1 className="mono" style={{ fontSize: 132, fontWeight: 800, lineHeight: 0.95, letterSpacing: -6, margin: 0, marginBottom: 24 }}>
+            <span style={{ color: "var(--muted)", fontWeight: 400 }}>{"> "}</span>
+            Agustin<br/>
+            <span className="glitch-hover" data-text="Luconi" style={{ color: "var(--green)" }}>Luconi</span>
+            <span className="blink-caret" style={{ color: "var(--green)" }}></span>
+          </h1>
+
+          <div className="mono" style={{ fontSize: 14, color: "var(--muted)", lineHeight: 1.9, marginBottom: 32 }}>
+            <div>&nbsp;&nbsp;<span className="tok-prop">role</span>: <span className="tok-str">"fullstack_developer"</span>,</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">focus</span>: [<span className="tok-str">"frontend"</span>, <span className="tok-str">"backend"</span>, <span className="tok-str">"db"</span>, <span className="tok-str">"architecture"</span>, <span className="tok-str">"ui"</span>],</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">status</span>: <span className="tok-str">"available_for_work"</span>,</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">from</span>: <span className="tok-str">"Mendoza, Argentina"</span>,</div>
+            <div>&nbsp;&nbsp;<span className="tok-prop">contact</span>: <span className="tok-fn">hire</span>() <span className="tok-comment">// press ⌘K or click below</span></div>
+            <div>{"}"};</div>
+          </div>
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <button onClick={() => go({ page: "work" })} className="btn-primary">
+              <span>$</span> {t({ es: "ver_proyectos", en: "view_projects" })} <span>→</span>
+            </button>
+            <button onClick={() => go({ page: "contact" })} className="btn-ghost">
+              <span style={{ color: "var(--green)" }}>@</span> {t({ es: "contactame", en: "contact_me" })}
+            </button>
+            <a href="#" className="btn-ghost" style={{ color: "var(--muted)" }}>
+              <span style={{ color: "var(--amber)" }}>↓</span> cv.pdf
+            </a>
+          </div>
+        </div>
+
+        <InteractiveTerminal />
+      </div>
+    </section>
+  );
+}
+
+function LiveClock() {
+  const [now, setNow] = React.useState(new Date());
+  React.useEffect(() => { const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
+  return <span>{now.toLocaleTimeString("en-GB")}</span>;
+}
+
+function InteractiveTerminal() {
+  const [lines, setLines] = React.useState([
+    { out: "Welcome to agustin@portfolio — v2.0.26" },
+    { out: "Type 'help' to see available commands." },
+    { out: "" },
+  ]);
+  const [input, setInput] = React.useState("");
+  const inputRef = React.useRef(null);
+  const bodyRef = React.useRef(null);
+  const { go } = useRoute();
+  const { setLang } = React.useContext(LangCtx);
+
+  React.useEffect(() => { if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight; }, [lines]);
+
+  const run = (cmd) => {
+    const c = cmd.trim().toLowerCase();
+    const newLines = [...lines, { prompt: true, cmd }];
+    const add = (o) => newLines.push({ out: o });
+
+    if (c === "help") {
+      add("available commands:");
+      add("  help             — this message");
+      add("  whoami           — who I am");
+      add("  ls projects      — list projects");
+      add("  cat <project>    — project details");
+      add("  skills           — tech stack");
+      add("  contact          — contact info");
+      add("  goto <page>      — navigate (home/about/work/stack/contact)");
+      add("  lang <es|en>     — switch language");
+      add("  clear            — clear terminal");
+      add("  sudo hire_me     — ಠ_ಠ");
+    } else if (c === "whoami") {
+      add("agustin_luconi");
+      add("  fullstack developer · Mendoza, AR");
+      add("  self-taught, project-driven, shipping real things.");
+    } else if (c === "ls projects" || c === "ls") {
+      PROJECTS.forEach((p) => add(`  drwxr-xr-x  ${p.num}  ${p.year}  ${p.id}/  ${p.title}`));
+    } else if (c.startsWith("cat ")) {
+      const target = c.slice(4).trim();
+      const p = PROJECTS.find((x) => x.id === target || x.id.includes(target));
+      if (p) { add(`# ${p.title} (${p.year})`); add(p.summary.es); add(`stack: ${p.stack.join(", ")}`); add("opening project..."); setTimeout(() => go({ page: "project", id: p.id }), 400); }
+      else add(`cat: ${target}: no such project`);
+    } else if (c === "skills") {
+      STACK.forEach((s) => add(`[${s.cat}] ${s.items.map((x) => x.n).join(", ")}`));
+    } else if (c === "contact") {
+      add(`  email    : ${AGUSTIN.email}`);
+      add(`  linkedin : ${AGUSTIN.linkedin}`);
+      add(`  github   : ${AGUSTIN.github}`);
+    } else if (c.startsWith("goto ")) {
+      const page = c.slice(5).trim();
+      if (["home","about","work","stack","contact"].includes(page)) { add(`navigating to ${page}...`); setTimeout(() => go({ page }), 300); }
+      else add(`goto: unknown page '${page}'`);
+    } else if (c.startsWith("lang ")) {
+      const l = c.slice(5).trim();
+      if (["es","en"].includes(l)) { setLang(l); add(`language: ${l}`); }
+      else add(`lang: use 'es' or 'en'`);
+    } else if (c === "clear") { setLines([]); return; }
+    else if (c === "sudo hire_me") { add("Permission granted. ❤"); add("opening contact form..."); setTimeout(() => go({ page: "contact" }), 400); }
+    else if (c === "") { /* noop */ }
+    else add(`command not found: ${c}. Try 'help'.`);
+
+    setLines(newLines);
+    setInput("");
+  };
+
+  return (
+    <div style={{ border: "1px solid var(--line2)", background: "var(--bg2)", fontFamily: "'JetBrains Mono',monospace", fontSize: 12, display: "flex", flexDirection: "column", height: 440, boxShadow: "0 12px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(124,255,107,0.1)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 14px", background: "var(--bg3)", borderBottom: "1px solid var(--line)" }}>
+        <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#ff5f56" }} />
+        <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#ffbd2e" }} />
+        <span style={{ width: 11, height: 11, borderRadius: "50%", background: "#27c93f" }} />
+        <span style={{ marginLeft: 10, color: "var(--muted)", fontSize: 11 }}>agustin@portfolio: ~</span>
+        <span style={{ marginLeft: "auto", color: "var(--green)", fontSize: 10 }}>● LIVE</span>
+      </div>
+      <div ref={bodyRef} onClick={() => inputRef.current?.focus()} className="nb" style={{ flex: 1, padding: 14, overflowY: "auto", lineHeight: 1.6, cursor: "text" }}>
+        {lines.map((l, i) => l.prompt ? (
+          <div key={i}><span style={{ color: "var(--green)" }}>➜</span> <span style={{ color: "var(--blue)" }}>~</span> {l.cmd}</div>
+        ) : (
+          <div key={i} style={{ color: "var(--muted)", whiteSpace: "pre" }}>{l.out}</div>
+        ))}
+        <div style={{ display: "flex", alignItems: "center" }}>
+          <span style={{ color: "var(--green)" }}>➜</span>&nbsp;<span style={{ color: "var(--blue)" }}>~</span>&nbsp;
+          <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") run(input); }}
+            autoFocus
+            style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "var(--fg)", fontFamily: "inherit", fontSize: "inherit", padding: 0 }} />
+          <span style={{ color: "var(--green)", animation: "blink 1s step-end infinite" }}>█</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// HOME SECTIONS
+// ============================================================
+function HomeStats() {
+  const stats = [
+    { k: "Projects shipped", v: "4", c: "var(--green)" },
+    { k: "Years coding", v: "3+", c: "var(--blue)" },
+    { k: "Stack depth", v: "Full", c: "var(--amber)" },
+    { k: "Coffee/day", v: "∞", c: "var(--pink)" },
+  ];
+  return (
+    <section style={{ padding: "48px 48px", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", background: "var(--bg2)" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 0 }}>
+        {stats.map((s, i) => (
+          <Reveal key={i} delay={i * 80} style={{ padding: "0 24px", borderLeft: i > 0 ? "1px solid var(--line)" : "none" }}>
+            <div className="mono" style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>// {s.k}</div>
+            <div className="mono" style={{ fontSize: 64, fontWeight: 700, lineHeight: 1, color: s.c, letterSpacing: -2 }}>{s.v}</div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeWork() {
+  const { go } = useRoute();
+  const t = useT();
+  return (
+    <section style={{ padding: "80px 48px", position: "relative" }}>
+      <Reveal>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 40 }}>
+          <span className="mono" style={{ fontSize: 13, color: "var(--green)" }}>// 02 </span>
+          <h2 className="mono" style={{ fontSize: 56, fontWeight: 700, letterSpacing: -2, margin: 0 }}>
+            selected_work<span style={{ color: "var(--muted)" }}>()</span>
+          </h2>
+          <span className="mono" style={{ marginLeft: "auto", fontSize: 12, color: "var(--muted)" }}>[{PROJECTS.length} items]</span>
+        </div>
+      </Reveal>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
+        {PROJECTS.map((p, i) => (
+          <Reveal key={p.id} delay={i * 70}>
+            <button onClick={() => go({ page: "project", id: p.id })} className="proj-card" style={{
+              display: "block", width: "100%", textAlign: "left", border: "1px solid var(--line)", background: "var(--bg2)",
+              padding: 0, overflow: "hidden", cursor: "pointer", color: "var(--fg)",
+            }}>
+              <div style={{ height: 240, position: "relative", overflow: "hidden", background: "var(--bg3)" }}>
+                <div className="proj-preview" style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 30% 40%, ${p.color}60 0%, transparent 60%), var(--bg3)` }} />
+                <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)`, backgroundSize: "40px 40px", pointerEvents: "none" }} />
+                <div className="mono" style={{ position: "absolute", top: 16, left: 16, fontSize: 11, color: "var(--muted)" }}>
+                  <span style={{ color: p.hue }}>●</span> project.{p.num}
+                </div>
+                <div className="mono" style={{ position: "absolute", top: 16, right: 16, fontSize: 11, color: "var(--muted)" }}>{p.year}</div>
+                <div className="mono" style={{ position: "absolute", bottom: 16, left: 16, fontSize: 10, color: "var(--muted)" }}>
+                  {p.stack.slice(0, 4).join(" · ")}
+                </div>
+              </div>
+              <div style={{ padding: 24, borderTop: "1px solid var(--line)" }}>
+                <div className="mono" style={{ fontSize: 22, fontWeight: 700, letterSpacing: -0.5, marginBottom: 8 }}>{p.title}</div>
+                <p style={{ fontSize: 14, lineHeight: 1.5, color: "var(--muted)", margin: 0, marginBottom: 16 }}>{t(p.summary)}</p>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <span className="pill" style={{ color: p.hue, borderColor: p.hue + "55" }}>{t(p.category)}</span>
+                  <span className="mono" style={{ fontSize: 13, color: "var(--green)" }}>view →</span>
+                </div>
+              </div>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomePhilosophy() {
+  const t = useT();
+  return (
+    <section style={{ padding: "80px 48px", borderTop: "1px solid var(--line)", background: "var(--bg2)" }}>
+      <Reveal>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 48 }}>
+          <span className="mono" style={{ fontSize: 13, color: "var(--blue)" }}>// 03 </span>
+          <h2 className="mono" style={{ fontSize: 56, fontWeight: 700, letterSpacing: -2, margin: 0 }}>
+            principles<span style={{ color: "var(--muted)" }}>.map</span>
+          </h2>
+        </div>
+      </Reveal>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
+        {PRINCIPLES.map((p, i) => (
+          <Reveal key={i} delay={i * 70} style={{ border: "1px solid var(--line)", padding: 28, background: "var(--bg)" }}>
+            <div className="mono" style={{ fontSize: 56, fontWeight: 800, color: "var(--blue)", opacity: 0.3, lineHeight: 1 }}>{p.n}</div>
+            <h3 className="mono" style={{ fontSize: 22, fontWeight: 700, margin: "16px 0 10px", letterSpacing: -0.5, lineHeight: 1.2 }}>{t(p.t)}</h3>
+            <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--muted)", margin: 0 }}>{t(p.d)}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeTimeline() {
+  const t = useT();
+  return (
+    <section style={{ padding: "80px 48px", position: "relative" }}>
+      <Reveal>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 48 }}>
+          <span className="mono" style={{ fontSize: 13, color: "var(--amber)" }}>// 04 </span>
+          <h2 className="mono" style={{ fontSize: 56, fontWeight: 700, letterSpacing: -2, margin: 0 }}>
+            git log<span style={{ color: "var(--muted)" }}> --oneline</span>
+          </h2>
+        </div>
+      </Reveal>
+      <div style={{ position: "relative", paddingLeft: 28 }}>
+        <div style={{ position: "absolute", left: 6, top: 12, bottom: 12, width: 1, background: "var(--line2)" }} />
+        {TIMELINE.map((e, i) => (
+          <Reveal key={i} delay={i * 80} style={{ position: "relative", paddingBottom: 28 }}>
+            <div style={{ position: "absolute", left: -28, top: 8, width: 13, height: 13, borderRadius: "50%", border: "2px solid var(--amber)", background: "var(--bg)" }} />
+            <div className="mono" style={{ fontSize: 12, color: "var(--amber)", marginBottom: 4 }}>commit <span style={{ color: "var(--muted)" }}>{(i + 1).toString(16).padStart(7, "a3f2b9e")[0]}{Math.random().toString(16).slice(2, 8)}</span> · {e.year}</div>
+            <div className="mono" style={{ fontSize: 20, fontWeight: 700, letterSpacing: -0.3, marginBottom: 4 }}>{t(e.title)}</div>
+            <div style={{ fontSize: 14, color: "var(--muted)" }}>{t(e.desc)}</div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeStackPreview() {
+  const { go } = useRoute();
+  return (
+    <section style={{ padding: "80px 48px", borderTop: "1px solid var(--line)", background: "var(--bg2)" }}>
+      <Reveal>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 40 }}>
+          <span className="mono" style={{ fontSize: 13, color: "var(--pink)" }}>// 05 </span>
+          <h2 className="mono" style={{ fontSize: 56, fontWeight: 700, letterSpacing: -2, margin: 0 }}>
+            stack<span style={{ color: "var(--muted)" }}>.json</span>
+          </h2>
+          <button onClick={() => go({ page: "stack" })} className="mono" style={{ marginLeft: "auto", background: "transparent", border: "none", color: "var(--green)", cursor: "pointer", fontSize: 13 }}>
+            see all →
+          </button>
+        </div>
+      </Reveal>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 16 }}>
+        {STACK.map((s, i) => (
+          <Reveal key={s.cat} delay={i * 60} style={{ border: "1px solid var(--line)", background: "var(--bg)", padding: 20 }}>
+            <div className="mono" style={{ fontSize: 11, color: s.color, marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid var(--line)" }}>
+              <span style={{ color: "var(--muted)" }}>[</span>{s.cat.toLowerCase()}<span style={{ color: "var(--muted)" }}>]</span>
+            </div>
+            {s.items.map((x) => (
+              <div key={x.n} className="mono" style={{ fontSize: 13, padding: "5px 0", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span>{x.n}</span>
+                <span style={{ color: s.color, opacity: 0.6, fontSize: 10, letterSpacing: 1 }}>
+                  {"●".repeat(x.lvl)}<span style={{ color: "var(--faint)" }}>{"○".repeat(5 - x.lvl)}</span>
+                </span>
+              </div>
+            ))}
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeServices() {
+  const t = useT();
+  return (
+    <section style={{ padding: "80px 48px", borderTop: "1px solid var(--line)" }}>
+      <Reveal>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 40 }}>
+          <span className="mono" style={{ fontSize: 13, color: "var(--purple)" }}>// 06 </span>
+          <h2 className="mono" style={{ fontSize: 56, fontWeight: 700, letterSpacing: -2, margin: 0 }}>
+            services<span style={{ color: "var(--muted)" }}>()</span>
+          </h2>
+        </div>
+      </Reveal>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
+        {SERVICES.map((s, i) => (
+          <Reveal key={s.id} delay={i * 70} style={{ border: "1px solid var(--line)", background: "var(--bg2)", padding: 28, transition: "border-color 0.2s, background 0.2s" }}
+            onMouseEnter={(e) => { e.currentTarget.style.borderColor = s.color; e.currentTarget.style.background = "var(--bg3)"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--line)"; e.currentTarget.style.background = "var(--bg2)"; }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+              <span className="mono" style={{ fontSize: 13, color: s.color }}>function_{String(i + 1).padStart(2, "0")}</span>
+              <span style={{ fontSize: 24, color: s.color }}>{s.icon}</span>
+            </div>
+            <h3 className="mono" style={{ fontSize: 24, fontWeight: 700, margin: "0 0 10px", letterSpacing: -0.5 }}>{t(s.title)}</h3>
+            <p style={{ fontSize: 14, lineHeight: 1.6, margin: 0, color: "var(--muted)" }}>{t(s.desc)}</p>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function HomeCTA() {
+  const { go } = useRoute();
+  const t = useT();
+  return (
+    <section style={{ padding: "120px 48px 80px", borderTop: "1px solid var(--line)", background: "var(--bg2)", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 100%, rgba(124,255,107,0.08) 0%, transparent 50%)" }} />
+      <Reveal style={{ position: "relative", textAlign: "center" }}>
+        <span className="mono" style={{ fontSize: 13, color: "var(--green)" }}>// build_together</span>
+        <h2 className="mono" style={{ fontSize: 120, fontWeight: 800, letterSpacing: -5, lineHeight: 0.95, margin: "20px 0 40px" }}>
+          <span style={{ color: "var(--muted)" }}>{">"}</span> {t({ es: "hablemos", en: "let_s_talk" })}<span className="blink-caret" style={{ color: "var(--green)" }}></span>
+        </h2>
+        <p style={{ fontSize: 18, color: "var(--muted)", maxWidth: 560, margin: "0 auto 40px", lineHeight: 1.5 }}>
+          {t({ es: "Busco mi primera oportunidad formal. Si tenés un equipo, un proyecto o una idea — hablemos.", en: "I'm looking for my first formal opportunity. If you have a team, a project or an idea — let's talk." })}
+        </p>
+        <button onClick={() => go({ page: "contact" })} className="btn-primary" style={{ fontSize: 15, padding: "14px 22px" }}>
+          <span>$</span> open_contact_form <span>→</span>
+        </button>
+      </Reveal>
+    </section>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// ABOUT, WORK, STACK, PROJECT DETAIL, CONTACT pages
+// ============================================================
+function AboutPage() {
+  const t = useT();
+  return (
+    <div className="page-enter" style={{ padding: "48px 48px 80px" }}>
+      <Reveal>
+        <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 12 }}>// page: about.tsx</div>
+        <h1 className="mono" style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1, margin: 0 }}>
+          <span style={{ color: "var(--muted)", fontWeight: 400 }}>{">"} </span>whoami
+        </h1>
+      </Reveal>
+
+      <div style={{ display: "grid", gridTemplateColumns: "320px 1fr", gap: 56, marginTop: 56 }}>
+        <Reveal>
+          <div style={{ border: "1px solid var(--line2)", background: "var(--bg2)", padding: 20 }}>
+            <div style={{ aspectRatio: "1/1", background: "linear-gradient(135deg, var(--bg3), var(--bg4))", border: "1px solid var(--line)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, fontFamily: "'JetBrains Mono',monospace", fontSize: 60, fontWeight: 800, color: "var(--green)", letterSpacing: -4 }}>
+              AL
+            </div>
+            <div className="mono" style={{ fontSize: 12, color: "var(--muted)", lineHeight: 2 }}>
+              <div><span style={{ color: "var(--blue)" }}>name</span>: <span style={{ color: "var(--green)" }}>"{AGUSTIN.name}"</span></div>
+              <div><span style={{ color: "var(--blue)" }}>from</span>: <span style={{ color: "var(--green)" }}>"{AGUSTIN.location}"</span></div>
+              <div><span style={{ color: "var(--blue)" }}>languages</span>: [<span style={{ color: "var(--green)" }}>"es"</span>, <span style={{ color: "var(--green)" }}>"en"</span>]</div>
+              <div><span style={{ color: "var(--blue)" }}>exp</span>: <span style={{ color: "var(--amber)" }}>"self-taught"</span></div>
+              <div><span style={{ color: "var(--blue)" }}>status</span>: <span style={{ color: "var(--green)" }}>"seeking_role"</span></div>
+              <div><span style={{ color: "var(--blue)" }}>modes</span>: [<span style={{ color: "var(--green)" }}>"remote"</span>, <span style={{ color: "var(--green)" }}>"on-site"</span>]</div>
+            </div>
+          </div>
+        </Reveal>
+
+        <div>
+          <Reveal>
+            <h2 className="mono" style={{ fontSize: 42, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1.1, margin: 0, marginBottom: 28 }}>
+              {t({ es: "Del schema al pixel.", en: "From schema to pixel." })}<br/>
+              <span style={{ color: "var(--green)" }}>{t({ es: "Sin intermediarios.", en: "No middlemen." })}</span>
+            </h2>
+          </Reveal>
+          {[
+            { es: "Soy desarrollador fullstack con base en Mendoza. Trabajo cómodo en cualquier parte del stack — diseño la arquitectura, modelo la base, escribo el backend, construyo el frontend y diseño las interfaces. No me escondo de ninguna capa.", en: "I'm a fullstack developer based in Mendoza. Comfortable anywhere in the stack — I design the architecture, model the database, write the backend, build the frontend and design the interfaces. I don't hide from any layer." },
+            { es: "Disfruto de los proyectos donde puedo ver el producto entero. Me atraen los sistemas con lógica real detrás — inventarios, operaciones, finanzas — donde cada decisión técnica impacta en el negocio, no solo en el código.", en: "I enjoy projects where I can see the whole product. I'm drawn to systems with real logic behind them — inventory, ops, finance — where every technical decision impacts the business, not just the code." },
+            { es: "Estoy empezando. No tengo años de experiencia formal — tengo proyectos terminados, ganas reales, y nada de los malos hábitos que se pegan en ambientes tóxicos. Busco un equipo donde pueda crecer rápido y aportar desde el día uno.", en: "I'm starting out. I don't have years of formal experience — I have finished projects, real drive, and none of the bad habits that stick in toxic environments. I'm looking for a team where I can grow fast and contribute from day one." },
+          ].map((p, i) => (
+            <Reveal key={i} delay={i * 80}>
+              <p style={{ fontSize: 17, lineHeight: 1.6, marginBottom: 18, color: i === 0 ? "var(--fg)" : "var(--muted)" }}>{t(p)}</p>
+            </Reveal>
+          ))}
+
+          <Reveal style={{ marginTop: 40 }}>
+            <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 14 }}>// currently</div>
+            <div style={{ border: "1px solid var(--line)", padding: 20, background: "var(--bg2)", fontFamily: "'JetBrains Mono',monospace", fontSize: 14, lineHeight: 1.9 }}>
+              <div>📍 {t({ es: "Basado en", en: "Based in" })} <span style={{ color: "var(--green)" }}>Mendoza, AR</span></div>
+              <div>🎯 {t({ es: "Buscando", en: "Looking for" })} <span style={{ color: "var(--green)" }}>{t({ es: "primer rol fullstack", en: "first fullstack role" })}</span></div>
+              <div>💻 {t({ es: "Construyendo", en: "Building" })} <span style={{ color: "var(--green)" }}>{t({ es: "proyectos personales", en: "personal projects" })}</span></div>
+              <div>📚 {t({ es: "Aprendiendo", en: "Learning" })} <span style={{ color: "var(--green)" }}>Rust, system design</span></div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WorkPage() {
+  const { go } = useRoute();
+  const t = useT();
+  const [filter, setFilter] = React.useState("all");
+  const cats = ["all", ...new Set(PROJECTS.map((p) => p.category.en.split(" · ")[0]))];
+  const filtered = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category.en.startsWith(filter));
+  return (
+    <div className="page-enter" style={{ padding: "48px 48px 80px" }}>
+      <Reveal>
+        <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 12 }}>// page: work.tsx</div>
+        <h1 className="mono" style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1, margin: 0 }}>
+          <span style={{ color: "var(--muted)", fontWeight: 400 }}>{">"} </span>projects<span style={{ color: "var(--muted)" }}>.all()</span>
+        </h1>
+      </Reveal>
+
+      <div style={{ display: "flex", gap: 8, marginTop: 32, flexWrap: "wrap" }}>
+        {cats.map((c) => (
+          <button key={c} onClick={() => setFilter(c)} className="mono" style={{
+            padding: "6px 12px", fontSize: 12, border: `1px solid ${filter === c ? "var(--green)" : "var(--line)"}`,
+            background: filter === c ? "rgba(124,255,107,0.1)" : "transparent",
+            color: filter === c ? "var(--green)" : "var(--muted)", cursor: "pointer",
+          }}>
+            {c} <span style={{ color: "var(--faint)" }}>({c === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.category.en.startsWith(c)).length})</span>
+          </button>
+        ))}
+      </div>
+
+      <div style={{ marginTop: 40, display: "grid", gap: 16 }}>
+        {filtered.map((p, i) => (
+          <Reveal key={p.id} delay={i * 60}>
+            <button onClick={() => go({ page: "project", id: p.id })} className="proj-card" style={{
+              display: "grid", gridTemplateColumns: "220px 1fr 160px 60px", gap: 24, width: "100%", textAlign: "left",
+              border: "1px solid var(--line)", background: "var(--bg2)", padding: 20, cursor: "pointer", color: "var(--fg)",
+              alignItems: "center",
+            }}>
+              <div style={{ height: 130, position: "relative", overflow: "hidden", background: "var(--bg3)" }}>
+                <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 40% 50%, ${p.color}55 0%, transparent 65%)` }} />
+                <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)`, backgroundSize: "30px 30px" }} />
+                <div className="mono" style={{ position: "absolute", bottom: 8, left: 10, fontSize: 10, color: "var(--muted)" }}>
+                  <span style={{ color: p.hue }}>●</span> {p.num}
+                </div>
+              </div>
+              <div>
+                <div className="mono" style={{ fontSize: 22, fontWeight: 700, letterSpacing: -0.5, marginBottom: 6 }}>{p.title}</div>
+                <div style={{ fontSize: 14, color: "var(--muted)", marginBottom: 12, lineHeight: 1.4 }}>{t(p.summary)}</div>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {p.stack.slice(0, 5).map((s) => (
+                    <span key={s} className="pill">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="mono" style={{ fontSize: 11, color: "var(--muted)" }}>
+                <div style={{ color: p.hue, marginBottom: 4 }}>{t(p.category)}</div>
+                <div>{p.year}</div>
+              </div>
+              <span className="mono" style={{ fontSize: 24, color: "var(--green)", textAlign: "right" }}>→</span>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function StackPage() {
+  return (
+    <div className="page-enter" style={{ padding: "48px 48px 80px" }}>
+      <Reveal>
+        <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 12 }}>// page: stack.tsx</div>
+        <h1 className="mono" style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1, margin: 0 }}>
+          <span style={{ color: "var(--muted)", fontWeight: 400 }}>{">"} </span>tech_stack
+        </h1>
+      </Reveal>
+      <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 20 }}>
+        {STACK.map((s, i) => (
+          <Reveal key={s.cat} delay={i * 80} style={{ border: "1px solid var(--line)", background: "var(--bg2)", padding: 28 }}>
+            <div className="mono" style={{ fontSize: 13, color: s.color, marginBottom: 20, paddingBottom: 14, borderBottom: "1px solid var(--line)", display: "flex", justifyContent: "space-between" }}>
+              <span>[{s.cat.toLowerCase()}]</span>
+              <span style={{ color: "var(--muted)" }}>{s.items.length} items</span>
+            </div>
+            {s.items.map((x, j) => (
+              <div key={x.n} style={{ padding: "10px 0", display: "grid", gridTemplateColumns: "1fr 200px", gap: 20, alignItems: "center", borderBottom: j < s.items.length - 1 ? "1px solid var(--line)" : "none" }}>
+                <span className="mono" style={{ fontSize: 16, fontWeight: 500 }}>{x.n}</span>
+                <div style={{ display: "flex", gap: 4 }}>
+                  {Array.from({ length: 5 }).map((_, k) => (
+                    <div key={k} style={{ flex: 1, height: 4, background: k < x.lvl ? s.color : "var(--line2)" }} />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal style={{ marginTop: 48 }}>
+        <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 14 }}>// also comfortable with</div>
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          {["Jest", "Playwright", "GraphQL", "tRPC", "Zod", "Zustand", "Framer Motion", "Stripe", "AWS S3", "Supabase", "Socket.io", "PM2", "Nginx", "Cloudflare"].map((x) => (
+            <span key={x} className="pill" style={{ fontSize: 12, padding: "6px 10px" }}>{x}</span>
+          ))}
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+function ProjectPage({ id }) {
+  const { go } = useRoute();
+  const t = useT();
+  const p = PROJECTS.find((x) => x.id === id) || PROJECTS[0];
+  const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
+  const [tab, setTab] = React.useState("preview");
+
+  return (
+    <div className="page-enter" style={{ padding: "32px 48px 80px" }}>
+      <button onClick={() => go({ page: "work" })} className="mono" style={{ background: "transparent", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: 12, marginBottom: 32 }}>
+        <span style={{ color: "var(--green)" }}>cd</span> ../work
+      </button>
+
+      <Reveal>
+        <div className="mono" style={{ fontSize: 12, color: "var(--muted)", marginBottom: 12 }}>
+          // project.{p.num} · {p.year} · {t(p.category)}
+        </div>
+        <h1 className="mono" style={{ fontSize: 88, fontWeight: 800, letterSpacing: -4, lineHeight: 1, margin: 0 }}>
+          <span style={{ color: "var(--muted)", fontWeight: 400 }}>{">"} </span>
+          <span className="glitch-hover" data-text={p.title}>{p.title}</span>
+        </h1>
+        <p style={{ fontSize: 20, lineHeight: 1.5, color: "var(--muted)", margin: "24px 0 0", maxWidth: 820 }}>{t(p.summary)}</p>
+      </Reveal>
+
+      <Reveal delay={80} style={{ marginTop: 32, display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {p.repo && <a href={p.repo} target="_blank" className="btn-primary" style={{ background: p.hue }}><span>↗</span> {t(UI.viewCode)}</a>}
+        {p.demo && <a href={p.demo} target="_blank" className="btn-ghost"><span style={{ color: p.hue }}>▶</span> {t(UI.liveDemo)}</a>}
+        <button onClick={() => setTab("preview")} className="btn-ghost" style={{ borderColor: tab === "preview" ? p.hue : "var(--line2)" }}>
+          <span style={{ color: tab === "preview" ? p.hue : "var(--muted)" }}>◉</span> preview
+        </button>
+        <button onClick={() => setTab("code")} className="btn-ghost" style={{ borderColor: tab === "code" ? p.hue : "var(--line2)" }}>
+          <span style={{ color: tab === "code" ? p.hue : "var(--muted)" }}>{"{}"}</span> code
+        </button>
+      </Reveal>
+
+      {/* Preview / code switch */}
+      <Reveal delay={120} style={{ marginTop: 32 }}>
+        {tab === "preview" ? (
+          <InteractiveMock project={p} />
+        ) : (
+          <div style={{ border: "1px solid var(--line2)", background: "var(--bg2)", overflow: "hidden" }}>
+            <div style={{ padding: "10px 16px", background: "var(--bg3)", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 12 }}>
+              <span style={{ color: "var(--muted)" }}>{p.id}/</span>
+              <span style={{ color: "var(--blue)" }}>schema.prisma</span>
+            </div>
+            <div style={{ padding: 20, background: "var(--bg2)" }}>
+              <Code>{sampleCodeForProject(p)}</Code>
+            </div>
+          </div>
+        )}
+      </Reveal>
+
+      {/* Stats */}
+      <Reveal delay={160} style={{ marginTop: 48 }}>
+        <div className="mono" style={{ fontSize: 13, color: p.hue, marginBottom: 20 }}>// {t(UI.stats).toLowerCase()}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", border: "1px solid var(--line)", background: "var(--bg2)" }}>
+          {p.stats.map((s, i) => (
+            <div key={i} style={{ padding: "24px 20px", borderLeft: i > 0 ? "1px solid var(--line)" : "none" }}>
+              <div className="mono" style={{ fontSize: 11, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 6 }}>{s.k}</div>
+              <div className="mono" style={{ fontSize: 36, fontWeight: 700, color: p.hue, letterSpacing: -1 }}>{s.v}</div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Problem / Solution */}
+      <div style={{ marginTop: 64, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24 }}>
+        <Reveal delay={80} style={{ padding: 28, border: "1px solid var(--line)", background: "var(--bg2)" }}>
+          <div className="mono" style={{ fontSize: 13, color: "var(--red)", marginBottom: 12 }}>// {t(UI.problem).toLowerCase()}</div>
+          <p style={{ fontSize: 18, lineHeight: 1.5, margin: 0 }}>{t(p.problem)}</p>
+        </Reveal>
+        <Reveal delay={140} style={{ padding: 28, border: `1px solid ${p.hue}55`, background: "var(--bg2)" }}>
+          <div className="mono" style={{ fontSize: 13, color: p.hue, marginBottom: 12 }}>// {t(UI.solution).toLowerCase()}</div>
+          <p style={{ fontSize: 18, lineHeight: 1.5, margin: 0 }}>{t(p.solution)}</p>
+        </Reveal>
+      </div>
+
+      {/* Highlights */}
+      <Reveal delay={80} style={{ marginTop: 64 }}>
+        <div className="mono" style={{ fontSize: 13, color: p.hue, marginBottom: 20 }}>// {t(UI.highlights).toLowerCase()}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+          {t(p.highlights).map((h, i) => (
+            <div key={i} style={{ padding: 24, border: "1px solid var(--line)", background: "var(--bg2)", display: "flex", gap: 16 }}>
+              <span className="mono" style={{ fontSize: 12, color: p.hue, minWidth: 24 }}>0{i + 1}</span>
+              <div>
+                <div className="mono" style={{ fontSize: 17, fontWeight: 700, marginBottom: 4 }}>{h.t}</div>
+                <div style={{ fontSize: 13, color: "var(--muted)", lineHeight: 1.5 }}>{h.d}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Screenshots grid */}
+      <Reveal delay={80} style={{ marginTop: 64 }}>
+        <div className="mono" style={{ fontSize: 13, color: p.hue, marginBottom: 20 }}>// screenshots</div>
+        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 16, marginBottom: 16 }}>
+          <MockShot project={p} kind="dashboard" height={380} />
+          <MockShot project={p} kind="detail" height={380} />
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+          <MockShot project={p} kind="list" height={240} />
+          <MockShot project={p} kind="chart" height={240} />
+          <MockShot project={p} kind="form" height={240} />
+        </div>
+      </Reveal>
+
+      {/* Tech stack */}
+      <Reveal delay={80} style={{ marginTop: 64 }}>
+        <div className="mono" style={{ fontSize: 13, color: p.hue, marginBottom: 20 }}>// {t(UI.stack).toLowerCase()}</div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {p.stack.map((s) => (
+            <span key={s} className="mono" style={{ padding: "10px 14px", border: `1px solid ${p.hue}44`, fontSize: 14, fontWeight: 500, color: "var(--fg)", background: "var(--bg2)" }}>{s}</span>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Role */}
+      <Reveal delay={80} style={{ marginTop: 48 }}>
+        <div style={{ border: "1px solid var(--line)", background: "var(--bg2)" }}>
+          {[["year", p.year], ["role", t(p.role)], ["type", t(p.category)], ["stack_size", `${p.stack.length} techs`], ["status", "shipped"]].map(([k, v], i, arr) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "200px 1fr", padding: "14px 20px", borderBottom: i < arr.length - 1 ? "1px solid var(--line)" : "none", fontFamily: "'JetBrains Mono',monospace", fontSize: 14 }}>
+              <span style={{ color: p.hue }}>.{k}</span>
+              <span>{v}</span>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* Next project */}
+      <Reveal delay={80} style={{ marginTop: 64, borderTop: "1px solid var(--line)", paddingTop: 40, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <div>
+          <div className="mono" style={{ fontSize: 12, color: "var(--muted)", marginBottom: 6 }}>// {t(UI.next).toLowerCase()}_project</div>
+          <button onClick={() => go({ page: "project", id: nextP.id })} className="mono" style={{ background: "transparent", border: "none", color: nextP.hue, cursor: "pointer", fontSize: 48, fontWeight: 700, letterSpacing: -2, padding: 0 }}>
+            {nextP.title} →
+          </button>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+// Mock screenshot — stylized UI preview per project
+function MockShot({ project, kind, height = 300 }) {
+  const p = project;
+  const bg = "var(--bg2)";
+  return (
+    <div style={{ border: "1px solid var(--line)", background: bg, position: "relative", overflow: "hidden", height }}>
+      <div style={{ position: "absolute", inset: 0, backgroundImage: `radial-gradient(circle at 30% 30%, ${p.color}40 0%, transparent 60%)` }} />
+      <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)`, backgroundSize: "24px 24px" }} />
+
+      {/* toolbar */}
+      <div style={{ position: "absolute", top: 0, left: 0, right: 0, padding: "8px 12px", display: "flex", alignItems: "center", gap: 6, borderBottom: "1px solid var(--line)", background: "var(--bg3)", fontFamily: "'JetBrains Mono',monospace", fontSize: 10 }}>
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#ff5f56" }} />
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#ffbd2e" }} />
+        <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#27c93f" }} />
+        <span style={{ marginLeft: 10, color: "var(--muted)" }}>{p.id}.app / {kind}</span>
+      </div>
+
+      {/* content by kind */}
+      <div style={{ position: "absolute", top: 32, left: 12, right: 12, bottom: 12, display: "flex", flexDirection: "column", gap: 6 }}>
+        {kind === "dashboard" && (
+          <>
+            <div style={{ display: "flex", gap: 6 }}>
+              {[1,2,3,4].map((i) => <div key={i} style={{ flex: 1, height: 50, background: `${p.color}22`, border: `1px solid ${p.hue}33`, padding: 6, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div style={{ width: "50%", height: 4, background: "var(--muted)", marginBottom: 4 }} />
+                <div style={{ width: "70%", height: 10, background: p.hue, opacity: 0.6 }} />
+              </div>)}
+            </div>
+            <div style={{ flex: 1, border: "1px solid var(--line2)", padding: 10, display: "flex", alignItems: "flex-end", gap: 4 }}>
+              {Array.from({ length: 14 }).map((_, i) => {
+                const h = 20 + Math.abs(Math.sin(i * 0.7)) * 80;
+                return <div key={i} style={{ flex: 1, height: `${h}%`, background: `${p.hue}${i % 3 === 0 ? "" : "66"}`, opacity: 0.7 }} />;
+              })}
+            </div>
+          </>
+        )}
+        {kind === "detail" && (
+          <>
+            <div style={{ height: 24, width: "60%", background: "var(--line2)" }} />
+            <div style={{ height: 8, width: "80%", background: "var(--muted)", opacity: 0.3 }} />
+            <div style={{ height: 8, width: "70%", background: "var(--muted)", opacity: 0.3 }} />
+            <div style={{ marginTop: 12, flex: 1, background: `${p.color}22`, border: `1px solid ${p.hue}44`, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: p.hue, letterSpacing: 1.5 }}>
+              [detail_view]
+            </div>
+          </>
+        )}
+        {kind === "list" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            {Array.from({ length: 8 }).map((_, i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "6px 8px", background: i % 2 ? "transparent" : "var(--line)" }}>
+                <div style={{ width: "40%", height: 6, background: "var(--fg)", opacity: 0.6 }} />
+                <div style={{ width: "20%", height: 6, background: p.hue, opacity: 0.7 }} />
+              </div>
+            ))}
+          </div>
+        )}
+        {kind === "chart" && (
+          <div style={{ flex: 1, position: "relative", padding: 8 }}>
+            <svg width="100%" height="100%" viewBox="0 0 100 60" preserveAspectRatio="none">
+              <polyline fill="none" stroke={p.hue} strokeWidth="1.5" points="0,45 10,40 20,30 30,35 40,22 50,28 60,15 70,18 80,8 90,12 100,5" />
+              <polyline fill={`${p.hue}22`} stroke="none" points="0,45 10,40 20,30 30,35 40,22 50,28 60,15 70,18 80,8 90,12 100,5 100,60 0,60" />
+            </svg>
+          </div>
+        )}
+        {kind === "form" && (
+          <>
+            <div style={{ height: 24, background: "var(--line2)", marginBottom: 4 }} />
+            <div style={{ height: 24, background: "var(--line2)", marginBottom: 4 }} />
+            <div style={{ flex: 1, background: "var(--line)" }} />
+            <div style={{ height: 22, width: 80, background: p.hue, marginTop: 6 }} />
+          </>
+        )}
+      </div>
+
+      <div className="mono" style={{ position: "absolute", bottom: 6, right: 10, fontSize: 9, color: "var(--muted)" }}>
+        {p.id}/{kind}.png
+      </div>
+    </div>
+  );
+}
+
+// Interactive mock preview on project page
+function InteractiveMock({ project }) {
+  const p = project;
+  return (
+    <div style={{ border: "1px solid var(--line2)", background: "var(--bg2)", overflow: "hidden" }}>
+      <div style={{ padding: "10px 16px", background: "var(--bg3)", borderBottom: "1px solid var(--line)", display: "flex", alignItems: "center", gap: 12, fontFamily: "'JetBrains Mono',monospace", fontSize: 12 }}>
+        <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ff5f56" }} />
+        <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#ffbd2e" }} />
+        <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#27c93f" }} />
+        <span style={{ marginLeft: 8, color: "var(--muted)" }}>{p.id}.app</span>
+        <span style={{ marginLeft: "auto", color: "var(--green)", fontSize: 10 }}>● LIVE PREVIEW</span>
+      </div>
+      <div style={{ height: 480, position: "relative", background: "var(--bg)" }}>
+        <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 25% 30%, ${p.color}30 0%, transparent 50%)` }} />
+        <div style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)`, backgroundSize: "40px 40px" }} />
+
+        {/* Sample interactive UI elements */}
+        <div style={{ position: "absolute", top: 20, left: 20, right: 20, bottom: 20, display: "grid", gridTemplateColumns: "220px 1fr", gap: 16 }}>
+          {/* Sidebar */}
+          <div style={{ background: "var(--bg2)", border: "1px solid var(--line)", padding: 16, display: "flex", flexDirection: "column", gap: 8 }}>
+            <div className="mono" style={{ fontSize: 10, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 8 }}>navigation</div>
+            {["Dashboard", "Operations", "Clients", "Reports", "Settings"].map((x, i) => (
+              <div key={x} style={{ padding: "8px 10px", fontSize: 13, background: i === 0 ? `${p.hue}22` : "transparent", color: i === 0 ? p.hue : "var(--muted)", borderLeft: `2px solid ${i === 0 ? p.hue : "transparent"}`, cursor: "pointer" }}>
+                {x}
+              </div>
+            ))}
+          </div>
+          {/* Main */}
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <div style={{ display: "flex", gap: 10 }}>
+              {p.stats.slice(0, 4).map((s, i) => (
+                <div key={i} style={{ flex: 1, background: "var(--bg2)", border: "1px solid var(--line)", padding: "12px 14px" }}>
+                  <div className="mono" style={{ fontSize: 10, color: "var(--muted)", marginBottom: 4 }}>{s.k}</div>
+                  <div className="mono" style={{ fontSize: 22, fontWeight: 700, color: p.hue }}>{s.v}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ flex: 1, background: "var(--bg2)", border: "1px solid var(--line)", padding: 16, display: "flex", flexDirection: "column" }}>
+              <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginBottom: 10 }}>// chart.svg</div>
+              <div style={{ flex: 1, position: "relative" }}>
+                <svg width="100%" height="100%" viewBox="0 0 400 150" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id={`grad-${p.id}`} x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor={p.hue} stopOpacity="0.4"/>
+                      <stop offset="100%" stopColor={p.hue} stopOpacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <polyline fill="none" stroke={p.hue} strokeWidth="2" points="0,120 40,100 80,80 120,90 160,60 200,70 240,40 280,50 320,25 360,35 400,15" />
+                  <polyline fill={`url(#grad-${p.id})`} stroke="none" points="0,120 40,100 80,80 120,90 160,60 200,70 240,40 280,50 320,25 360,35 400,15 400,150 0,150" />
+                  {[60, 100, 200, 320].map((x, i) => (
+                    <circle key={i} cx={x} cy={[80,95,70,25][i]} r="4" fill={p.hue} />
+                  ))}
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style={{ padding: "10px 16px", borderTop: "1px solid var(--line)", background: "var(--bg3)", fontFamily: "'JetBrains Mono',monospace", fontSize: 11, color: "var(--muted)", display: "flex", justifyContent: "space-between" }}>
+        <span>this is a stylized preview — real screenshots coming soon</span>
+        {p.demo && <a href={p.demo} style={{ color: p.hue, textDecoration: "none" }}>try it live →</a>}
+      </div>
+    </div>
+  );
+}
+
+function sampleCodeForProject(p) {
+  return `// ${p.id}/src/lib/core.ts
+// Simplified example from the real codebase
+
+import { z } from "zod";
+import { prisma } from "./db";
+
+const OperationInput = z.object({
+  type: z.enum(["buy", "sell"]),
+  currency: z.string().length(3),
+  amount: z.number().positive(),
+  clientId: z.string().uuid(),
+});
+
+export async function createOperation(input: unknown) {
+  const data = OperationInput.parse(input);
+
+  return await prisma.$transaction(async (tx) => {
+    const rate = await getLiveRate(data.currency);
+    const op = await tx.operation.create({
+      data: { ...data, rate, total: data.amount * rate }
+    });
+    await tx.account.update({
+      where: { id: data.clientId },
+      data: { balance: { increment: op.total } }
+    });
+    return op;
+  });
+}`;
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// CONTACT PAGE
+// ============================================================
+function ContactPage() {
+  const t = useT();
+  const [state, setState] = React.useState("idle"); // idle | sending | sent
+  const [form, setForm] = React.useState({ name: "", email: "", subject: "", message: "" });
+  const onSubmit = (e) => {
+    e.preventDefault();
+    setState("sending");
+    setTimeout(() => {
+      setState("sent");
+      const subject = encodeURIComponent(form.subject || "Hola desde el portfolio");
+      const body = encodeURIComponent(`Hola Agustín,\n\n${form.message}\n\n— ${form.name} (${form.email})`);
+      window.location.href = `mailto:${AGUSTIN.email}?subject=${subject}&body=${body}`;
+    }, 900);
+  };
+
+  return (
+    <div className="page-enter" style={{ padding: "48px 48px 80px" }}>
+      <Reveal>
+        <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 12 }}>// page: contact.tsx</div>
+        <h1 className="mono" style={{ fontSize: 96, fontWeight: 800, letterSpacing: -4, lineHeight: 1, margin: 0 }}>
+          <span style={{ color: "var(--muted)", fontWeight: 400 }}>{">"} </span>let_s_talk<span className="blink-caret" style={{ color: "var(--green)" }}></span>
+        </h1>
+        <p style={{ fontSize: 18, color: "var(--muted)", marginTop: 20, maxWidth: 640 }}>
+          {t({ es: "Dejame un mensaje y te respondo en menos de 24hs. O si preferís, escribime directo.", en: "Drop me a message and I'll reply within 24h. Or if you prefer, write me directly." })}
+        </p>
+      </Reveal>
+
+      <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "1fr 380px", gap: 48 }}>
+        <Reveal style={{ border: "1px solid var(--line)", background: "var(--bg2)" }}>
+          <div style={{ padding: "12px 20px", background: "var(--bg3)", borderBottom: "1px solid var(--line)", fontFamily: "'JetBrains Mono',monospace", fontSize: 12, color: "var(--muted)", display: "flex", alignItems: "center", gap: 8 }}>
+            <span style={{ color: "var(--green)" }}>▊</span> compose_message.tsx
+          </div>
+          <form onSubmit={onSubmit} style={{ padding: 28 }}>
+            <div style={{ marginBottom: 20 }}>
+              <label className="mono" style={{ fontSize: 11, color: "var(--green)", display: "block", marginBottom: 6 }}>.{t(UI.name).toLowerCase()}</label>
+              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Jane Doe" required />
+            </div>
+            <div style={{ marginBottom: 20 }}>
+              <label className="mono" style={{ fontSize: 11, color: "var(--green)", display: "block", marginBottom: 6 }}>.email</label>
+              <input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="jane@company.com" required />
+            </div>
+            <div style={{ marginBottom: 20 }}>
+              <label className="mono" style={{ fontSize: 11, color: "var(--green)", display: "block", marginBottom: 6 }}>.{t(UI.subject).toLowerCase()}</label>
+              <input value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder={t({ es: "Oportunidad laboral", en: "Job opportunity" })} />
+            </div>
+            <div style={{ marginBottom: 24 }}>
+              <label className="mono" style={{ fontSize: 11, color: "var(--green)", display: "block", marginBottom: 6 }}>.{t(UI.message).toLowerCase()}</label>
+              <textarea value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder={t({ es: "Contame sobre el proyecto o rol...", en: "Tell me about the project or role..." })} required />
+            </div>
+            <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <button type="submit" className="btn-primary" disabled={state === "sending"}>
+                {state === "idle" && <><span>$</span> send_message <span>→</span></>}
+                {state === "sending" && <><span style={{ display: "inline-block", animation: "spin-slow 1s linear infinite" }}>◌</span> {t(UI.sending)}</>}
+                {state === "sent" && <><span>✓</span> {t(UI.sent)}</>}
+              </button>
+              <span className="mono" style={{ fontSize: 11, color: "var(--muted)" }}>
+                {form.message.length}/2000
+              </span>
+            </div>
+          </form>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="mono" style={{ fontSize: 13, color: "var(--green)", marginBottom: 14 }}>// direct_channels</div>
+          <div style={{ border: "1px solid var(--line)", background: "var(--bg2)" }}>
+            {[
+              { k: "email", v: AGUSTIN.email, href: `mailto:${AGUSTIN.email}`, color: "var(--green)" },
+              { k: "linkedin", v: "agustin-luconi", href: AGUSTIN.linkedinUrl, color: "var(--blue)" },
+              { k: "github", v: "AgustinLuconi", href: AGUSTIN.githubUrl, color: "var(--amber)" },
+              { k: "location", v: "Mendoza, AR", href: null, color: "var(--pink)" },
+              { k: "timezone", v: "GMT-3", href: null, color: "var(--purple)" },
+            ].map((row, i, arr) => (
+              <a key={i} href={row.href || "#"} target={row.href ? "_blank" : "_self"} onClick={(e) => !row.href && e.preventDefault()} className="mono" style={{ display: "grid", gridTemplateColumns: "90px 1fr auto", padding: "14px 18px", borderBottom: i < arr.length - 1 ? "1px solid var(--line)" : "none", textDecoration: "none", color: "var(--fg)", fontSize: 13, alignItems: "center" }}>
+                <span style={{ color: row.color }}>.{row.k}</span>
+                <span style={{ color: "var(--muted)" }}>{row.v}</span>
+                {row.href && <span style={{ color: "var(--muted)" }}>↗</span>}
+              </a>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 24, padding: 20, border: "1px solid var(--line)", background: "var(--bg2)" }}>
+            <div className="mono" style={{ fontSize: 11, color: "var(--green)", marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>● available</div>
+            <p style={{ fontSize: 13, color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>
+              {t({ es: "Disponible para roles fullstack. Presencial en Mendoza o remoto. Arranco rápido.", en: "Available for fullstack roles. On-site in Mendoza or remote. Can start quickly." })}
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  );
+}
+</script>
+<script type="text/babel" data-presets="react">
+// ============================================================
+// FOOTER + APP SHELL
+// ============================================================
+function Footer() {
+  const t = useT();
+  return (
+    <footer style={{ padding: "48px 48px 32px", borderTop: "1px solid var(--line)", background: "var(--bg2)" }}>
+      <div className="marquee" style={{ marginBottom: 40, padding: "14px 0", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+        <div className="marquee-inner mono" style={{ fontSize: 22, fontWeight: 700, letterSpacing: -0.5 }}>
+          {Array(4).fill(0).map((_, i) => (
+            <span key={i} style={{ marginRight: 48, color: "var(--fg)" }}>
+              AVAILABLE FOR HIRE <span style={{ color: "var(--green)" }}>●</span> AVAILABLE FOR HIRE <span style={{ color: "var(--blue)" }}>●</span> AVAILABLE FOR HIRE <span style={{ color: "var(--amber)" }}>●</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: 48, marginBottom: 40 }}>
+        <div>
+          <div className="mono" style={{ fontSize: 14, fontWeight: 700, marginBottom: 10 }}>
+            <span style={{ color: "var(--green)" }}>▊</span> agustin<span style={{ color: "var(--muted)" }}>.</span>luconi
+          </div>
+          <p style={{ fontSize: 13, color: "var(--muted)", margin: 0, maxWidth: 400, lineHeight: 1.5 }}>
+            {t({ es: "Desarrollador fullstack basado en Mendoza. Construyo productos de punta a punta.", en: "Fullstack developer based in Mendoza. I build products end-to-end." })}
+          </p>
+        </div>
+        {[
+          { t: "pages", items: [["home","home"],["about","about"],["work","work"],["stack","stack"],["contact","contact"]] },
+          { t: "social", items: [["github", AGUSTIN.githubUrl], ["linkedin", AGUSTIN.linkedinUrl], ["email", `mailto:${AGUSTIN.email}`]] },
+          { t: "misc", items: [["cv.pdf", "#"], ["source", AGUSTIN.githubUrl], ["⌘K help", "#"]] },
+        ].map((col, i) => (
+          <div key={i}>
+            <div className="mono" style={{ fontSize: 11, color: "var(--muted)", marginBottom: 14, textTransform: "uppercase", letterSpacing: 1.5 }}>// {col.t}</div>
+            {col.items.map(([l, href]) => (
+              <a key={l} href={href} className="mono" style={{ display: "block", fontSize: 13, color: "var(--fg)", textDecoration: "none", padding: "4px 0" }}>{l}</a>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="mono" style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--muted)", paddingTop: 20, borderTop: "1px solid var(--line)" }}>
+        <span>© 2026 agustin_luconi · built with react + ❤</span>
+        <span>build: 2026.04.21 · uptime: ∞ · location: mendoza, ar</span>
+      </div>
+    </footer>
+  );
+}
+
+function Page() {
+  const { route } = useRoute();
+  const topRef = React.useRef(null);
+  React.useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [route]);
+  switch (route.page) {
+    case "home": return <HomePage />;
+    case "about": return <AboutPage />;
+    case "work": return <WorkPage />;
+    case "stack": return <StackPage />;
+    case "contact": return <ContactPage />;
+    case "project": return <ProjectPage id={route.id} />;
+    default: return <HomePage />;
+  }
+}
+
+const TWEAKS = /*EDITMODE-BEGIN*/{
+  "defaultLang": "es",
+  "showCursor": true
+}/*EDITMODE-END*/;
+
+function App() {
+  const [lang, setLang] = React.useState(TWEAKS.defaultLang);
+  const [route, setRoute] = React.useState({ page: "home" });
+  const [cmdOpen, setCmdOpen] = React.useState(false);
+  const [tweaksOn, setTweaksOn] = React.useState(false);
+
+  // Persist language
+  const setLangPersistent = (l) => {
+    setLang(l);
+    window.parent.postMessage({ type: "__edit_mode_set_keys", edits: { defaultLang: l } }, "*");
+  };
+
+  // Edit mode
+  React.useEffect(() => {
+    const handler = (e) => {
+      if (e.data?.type === "__activate_edit_mode") setTweaksOn(true);
+      if (e.data?.type === "__deactivate_edit_mode") setTweaksOn(false);
+    };
+    window.addEventListener("message", handler);
+    window.parent.postMessage({ type: "__edit_mode_available" }, "*");
+    return () => window.removeEventListener("message", handler);
+  }, []);
+
+  // Global keyboard shortcuts
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setCmdOpen(true); }
+      if (e.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) { e.preventDefault(); setCmdOpen(true); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const go = React.useCallback((r) => setRoute(r), []);
+
+  return (
+    <LangCtx.Provider value={{ lang, setLang: setLangPersistent }}>
+      <RouteCtx.Provider value={{ route, go }}>
+        {TWEAKS.showCursor && <CustomCursor />}
+        <Nav onOpenCmd={() => setCmdOpen(true)} />
+        <main>
+          <Page />
+        </main>
+        <Footer />
+        <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} />
+        <FloatingHint />
+        {tweaksOn && <TweaksPanel lang={lang} setLang={setLangPersistent} />}
+      </RouteCtx.Provider>
+    </LangCtx.Provider>
+  );
+}
+
+function FloatingHint() {
+  const [show, setShow] = React.useState(true);
+  React.useEffect(() => {
+    const t = setTimeout(() => setShow(false), 8000);
+    return () => clearTimeout(t);
+  }, []);
+  if (!show) return null;
+  return (
+    <div className="mono" style={{ position: "fixed", bottom: 20, left: 20, background: "var(--bg2)", border: "1px solid var(--line2)", padding: "10px 14px", fontSize: 12, display: "flex", alignItems: "center", gap: 10, boxShadow: "0 8px 24px rgba(0,0,0,0.3)", zIndex: 800, animation: "fade-up 0.4s" }}>
+      <span style={{ color: "var(--green)" }}>tip:</span>
+      <span>press</span>
+      <span style={{ border: "1px solid var(--line2)", padding: "2px 6px", fontSize: 11 }}>⌘K</span>
+      <span style={{ color: "var(--muted)" }}>for commands</span>
+      <button onClick={() => setShow(false)} style={{ background: "transparent", border: "none", color: "var(--muted)", cursor: "pointer", marginLeft: 8 }}>×</button>
+    </div>
+  );
+}
+
+function TweaksPanel({ lang, setLang }) {
+  return (
+    <div className="tweaks-panel">
+      <div className="mono" style={{ fontWeight: 700, marginBottom: 10, color: "var(--green)" }}>// tweaks</div>
+      <div className="mono" style={{ fontSize: 10, color: "var(--muted)", marginBottom: 6, textTransform: "uppercase", letterSpacing: 1 }}>language</div>
+      <div style={{ display: "flex", gap: 6, marginBottom: 12 }}>
+        {["es","en"].map((l) => (
+          <button key={l} onClick={() => setLang(l)} className="mono" style={{ flex: 1, padding: "6px 10px", border: "none", background: lang === l ? "var(--green)" : "var(--bg3)", color: lang === l ? "var(--bg)" : "var(--fg)", cursor: "pointer", fontWeight: 600, textTransform: "uppercase", fontSize: 11 }}>{l}</button>
+        ))}
+      </div>
+      <div className="mono" style={{ fontSize: 10, color: "var(--muted)", lineHeight: 1.5 }}>
+        press ⌘K / any time<br/>
+        type 'help' in terminal
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
