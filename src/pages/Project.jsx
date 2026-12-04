@@ -1,10 +1,6 @@
 import { PROJECTS, UI } from "../data";
 import { useRoute, useT } from "../context";
 import { Reveal } from "../components/ui";
-import CasaCambioDemo from "../demos/CasaCambioDemo";
-import BurgersDemo from "../demos/BurgersDemo";
-
-const DEMOS = { "casa-cambio": CasaCambioDemo, "myburgers-pos": BurgersDemo };
 
 const Dots = ({ size = "size-2.5" }) => (
   <>
@@ -22,7 +18,6 @@ export default function ProjectPage({ id }) {
   const { go } = useRoute();
   const t = useT();
   const p = PROJECTS.find((x) => x.id === id) || PROJECTS[0];
-  const Demo = DEMOS[p.id];
   const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
   return (
@@ -45,17 +40,17 @@ export default function ProjectPage({ id }) {
         {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-ghost"><span className="text-(--hue)">▶</span> {t(UI.liveDemo)}</a>}
       </Reveal>
 
-      {p.shots && (
-        <Reveal delay={120} className="mt-8">
-          <RealPreview project={p} />
-        </Reveal>
-      )}
-
-      {Demo && (
+      {p.embed ? (
         <Reveal delay={120} className="mt-8">
           <Label>{`// ${t(UI.interactiveDemo).toLowerCase()}`}</Label>
-          <Demo key={p.id} />
+          <LiveEmbed project={p} />
         </Reveal>
+      ) : (
+        p.shots?.desktop && (
+          <Reveal delay={120} className="mt-8">
+            <RealPreview project={p} />
+          </Reveal>
+        )
       )}
 
       <Reveal delay={160} className="mt-12">
@@ -111,7 +106,7 @@ export default function ProjectPage({ id }) {
               ))}
             </div>
           )}
-          <Shot project={p} kind="mobile" className="aspect-390/844 w-full max-w-xs" />
+          {p.shots.mobile && <Shot project={p} kind="mobile" className="aspect-390/844 w-full max-w-xs" />}
         </Reveal>
       )}
 
@@ -161,6 +156,49 @@ function Shot({ project: p, kind, className = "" }) {
         loading="lazy"
         className="absolute inset-0 size-full object-cover object-top"
       />
+    </div>
+  );
+}
+
+/** Demo real incrustada (iframe) dentro de un marco de navegador */
+function LiveEmbed({ project: p }) {
+  const t = useT();
+  const { url, minWidth } = p.embed;
+  const host = (p.demo || url).replace(/^https?:\/\//, "").replace(/\/$/, "");
+  // En pantallas más angostas que `minWidth` la demo no es usable: se ofrece abrirla aparte.
+  const showFrom = minWidth ? "lg" : null;
+  return (
+    <div className="overflow-hidden border border-line2 bg-bg2">
+      <div className="flex items-center gap-3 border-b border-line bg-bg3 px-4 py-2.5 font-mono text-xs">
+        <Dots />
+        <span className="ml-2 truncate text-muted">{host}</span>
+        <a href={p.demo || url} target="_blank" rel="noopener noreferrer" className="ml-auto whitespace-nowrap text-[10px] text-(--hue) no-underline">
+          {t({ es: "abrir en pestaña nueva ↗", en: "open in new tab ↗" })}
+        </a>
+      </div>
+      {showFrom && (
+        <div className="p-6 text-sm leading-relaxed text-muted lg:hidden">
+          {t({
+            es: "Esta demo está pensada para pantallas de escritorio. Abrila en una pestaña nueva o desde una computadora.",
+            en: "This demo is designed for desktop screens. Open it in a new tab or from a computer.",
+          })}
+          <div className="mt-4">
+            <a href={p.demo || url} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              <span className="text-(--hue)">▶</span> {t(UI.liveDemo)}
+            </a>
+          </div>
+        </div>
+      )}
+      <iframe
+        src={url}
+        title={`${p.title} — ${t(UI.interactiveDemo)}`}
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads allow-popups"
+        className={`${showFrom ? "hidden lg:block" : "block"} h-160 w-full border-0 bg-white md:h-180`}
+      />
+      {p.demoNote && (
+        <div className="border-t border-line bg-bg3 px-4 py-3 text-xs leading-relaxed text-muted">{t(p.demoNote)}</div>
+      )}
     </div>
   );
 }

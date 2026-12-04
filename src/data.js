@@ -89,8 +89,47 @@ export const PROJECTS = [
     ],
     color: "#D4A574",
     hue: "#ffb86b",
-    repo: null,
-    demo: null,
+    repo: "https://github.com/AgustinLuconi/Casa_de_Cambio_DEMO",
+    demo: "https://agustinluconi.github.io/Casa_de_Cambio_DEMO/",
+    embed: { url: "https://agustinluconi.github.io/Casa_de_Cambio_DEMO/", minWidth: 1024 },
+    demoNote: {
+      es: "Demo web de la aplicación de escritorio: corre en el navegador con datos ficticios, que se reinician al recargar. Entrá con cualquier usuario y contraseña. El repositorio incluye además la arquitectura real en C# y Avalonia, con servicios en memoria.",
+      en: "Web demo of the desktop application: it runs in the browser with fictitious data that resets on reload. Sign in with any username and password. The repository also includes the real C# and Avalonia architecture, with in-memory services.",
+    },
+    shots: {
+      gallery: [
+        {
+          src: "shots/casa-cambio-cuentas.webp",
+          es: "Cuentas: listado por tipo (efectivo, clientes, generales) con saldos por moneda, filtros y acceso al detalle.",
+          en: "Accounts: list by type (cash, clients, general) with balances per currency, filters and access to the detail.",
+        },
+        {
+          src: "shots/casa-cambio-compra.webp",
+          es: "Compra de divisa: formulario con cotización, cuenta que acredita y cuenta que debita.",
+          en: "Currency purchase: form with exchange rate, crediting account and debiting account.",
+        },
+        {
+          src: "shots/casa-cambio-movimientos.webp",
+          es: "Movimientos y operaciones: libro de partida doble con filtros y exportación a PDF y Excel.",
+          en: "Movements and operations: double-entry ledger with filters and PDF and Excel export.",
+        },
+        {
+          src: "shots/casa-cambio-arqueo.webp",
+          es: "Arqueo de caja: conteo físico por moneda; las diferencias generan ajustes de sobrante o faltante.",
+          en: "Cash count: physical count per currency; differences generate surplus or shortage adjustments.",
+        },
+        {
+          src: "shots/casa-cambio-cierre.webp",
+          es: "Cierre de caja diario: resumen de compras y ventas, saldos y diferencias de arqueo.",
+          en: "Daily cash closing: summary of purchases and sales, balances and count differences.",
+        },
+        {
+          src: "shots/casa-cambio-posicion.webp",
+          es: "Posición diaria: capital inicial y final por moneda, con la ganancia en USD recalculada al instante.",
+          en: "Daily position: opening and closing capital per currency, with the USD profit recalculated instantly.",
+        },
+      ],
+    },
   },
   {
     id: "a-cuanto-esta",
@@ -204,16 +243,16 @@ export const PROJECTS = [
           d: "Carrito, clientes y medios de pago: efectivo, transferencia y MercadoPago",
         },
         {
-          t: "Inventario de ingredientes",
-          d: "Stock por categoría y unidad de medida",
+          t: "Pedidos y presupuestos",
+          d: "Pedidos con seña y saldo, y presupuestos para eventos que se convierten en pedidos",
         },
         {
-          t: "Recetas y costeo",
-          d: "Calculadora de costos de cada receta",
+          t: "Inventario y producción",
+          d: "Stock de insumos por categoría, producción y reporte de compras",
         },
         {
-          t: "Tiempo real y reportes",
-          d: "Datos sincronizados con Firestore, gráficos y exportación a PDF",
+          t: "Costeo, ganancia y reportes",
+          d: "Margen objetivo, ganancia real con gastos y reportes de ventas en PDF",
         },
       ],
       en: [
@@ -222,16 +261,16 @@ export const PROJECTS = [
           d: "Cart, clients and payment methods: cash, transfer and MercadoPago",
         },
         {
-          t: "Ingredient inventory",
-          d: "Stock by category and unit of measure",
+          t: "Orders and quotes",
+          d: "Orders with deposit and balance, and event quotes that convert into orders",
         },
         {
-          t: "Recipes and costing",
-          d: "Cost calculator for every recipe",
+          t: "Inventory and production",
+          d: "Ingredient stock by category, production and purchase report",
         },
         {
-          t: "Real time and reports",
-          d: "Data synced with Firestore, charts and PDF export",
+          t: "Costing, profit and reports",
+          d: "Target margin, real profit with expenses and PDF sales reports",
         },
       ],
     },
@@ -243,8 +282,48 @@ export const PROJECTS = [
     ],
     color: "#6B8E4E",
     hue: "#7cff6b",
-    repo: null,
-    demo: null,
+    repo: "https://github.com/AgustinLuconi/Aplicacion_Venta_Comida_DEMO",
+    demo: "https://agustinluconi.github.io/Aplicacion_Venta_Comida_DEMO/",
+    embed: { url: "https://agustinluconi.github.io/Aplicacion_Venta_Comida_DEMO/?embed=1" },
+    demoNote: {
+      es: "Demo web de la aplicación real: la interfaz y la lógica de negocio son las de la app; los datos son ficticios y se guardan en memoria (al recargar vuelven al estado inicial). Entrá con cualquier email y contraseña. No incluye el backend de Firebase ni las apps nativas.",
+      en: "Web demo of the real application: the interface and business logic are the app's own; the data is fictitious and kept in memory (it resets on reload). Sign in with any email and password. It does not include the Firebase backend or the native apps.",
+    },
+    shots: {
+      mobile: "shots/myburgers-pos-mobile.webp",
+      gallery: [
+        {
+          src: "shots/myburgers-pos-inicio.webp",
+          es: "Inicio: ventas del día, últimos 7 días, pedidos pendientes y ganancia real.",
+          en: "Home: today's sales, last 7 days, pending orders and real profit.",
+        },
+        {
+          src: "shots/myburgers-pos-venta.webp",
+          es: "Nueva venta: catálogo con búsqueda y categorías para armar el pedido.",
+          en: "New sale: catalog with search and categories to build the order.",
+        },
+        {
+          src: "shots/myburgers-pos-pedidos.webp",
+          es: "Pedidos: encargos con seña y saldo pendiente, agrupados por fecha de entrega.",
+          en: "Orders: commissions with deposit and outstanding balance, grouped by delivery date.",
+        },
+        {
+          src: "shots/myburgers-pos-reportes.webp",
+          es: "Reportes de ventas: ingresos, volumen, evolución en el tiempo y cobros pendientes.",
+          en: "Sales reports: revenue, volume, trend over time and pending payments.",
+        },
+        {
+          src: "shots/myburgers-pos-stock.webp",
+          es: "Inventario de insumos: stock actual y precio por unidad, con producción y reporte de compras.",
+          en: "Ingredient inventory: current stock and unit price, with production and purchase report.",
+        },
+        {
+          src: "shots/myburgers-pos-costeo.webp",
+          es: "Costeo de receta: margen objetivo, costo por unidad y precio sugerido.",
+          en: "Recipe costing: target margin, unit cost and suggested price.",
+        },
+      ],
+    },
   },
   {
     id: "peso-argentino",
