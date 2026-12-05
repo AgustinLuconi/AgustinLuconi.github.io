@@ -106,6 +106,21 @@ export default function ProjectPage({ id }) {
               ))}
             </div>
           )}
+          {p.shots.phone && (
+            <>
+              <div className="mb-3 mt-10 font-mono text-xs uppercase tracking-widest text-muted">{`// ${t(UI.phoneView)}`}</div>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                {p.shots.phone.map((g) => (
+                  <figure key={g.src} className="m-0">
+                    <div className="overflow-hidden border border-line bg-bg2">
+                      <img src={shotSrc(g.src)} alt={t(g)} loading="lazy" className="block aspect-390/844 w-full object-cover object-top" />
+                    </div>
+                    <figcaption className="mt-2 text-center font-mono text-xs text-muted">{t(g)}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
           {p.shots.mobile && <Shot project={p} kind="mobile" className="aspect-390/844 w-full max-w-xs" />}
         </Reveal>
       )}

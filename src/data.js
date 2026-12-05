@@ -128,6 +128,26 @@ export const PROJECTS = [
           es: "Posición diaria: capital inicial y final por moneda, con la ganancia en USD recalculada al instante.",
           en: "Daily position: opening and closing capital per currency, with the USD profit recalculated instantly.",
         },
+        {
+          src: "shots/casa-cambio-compra-venta.webp",
+          es: "Compra / Venta en una sola pantalla: ambas operaciones con cotización propia y cuenta de acreditación y débito.",
+          en: "Buy / Sell in a single screen: both operations with their own rate and the account to credit and debit.",
+        },
+        {
+          src: "shots/casa-cambio-credito-debito.webp",
+          es: "Crédito / Débito: transferencias entre cuentas con cotización, sin pasar por una operación de cambio.",
+          en: "Credit / Debit: transfers between accounts with an exchange rate, without a currency operation.",
+        },
+        {
+          src: "shots/casa-cambio-reportes.webp",
+          es: "Reportes: operaciones por fecha y saldos por cuenta, con exportación a CSV y PDF.",
+          en: "Reports: operations by date and balances per account, exportable to CSV and PDF.",
+        },
+        {
+          src: "shots/casa-cambio-configuracion.webp",
+          es: "Configuración: tema claro/oscuro, monedas, cotizaciones del día y límites de deuda por divisa.",
+          en: "Settings: light/dark theme, currencies, daily rates and per-currency debt limits.",
+        },
       ],
     },
   },
@@ -290,7 +310,14 @@ export const PROJECTS = [
       en: "Web demo of the real application: the interface and business logic are the app's own; the data is fictitious and kept in memory (it resets on reload). Sign in with any email and password. It does not include the Firebase backend or the native apps.",
     },
     shots: {
-      mobile: "shots/myburgers-pos-mobile.webp",
+      phone: [
+        { src: "shots/myburgers-pos-m-newsale.webp", es: "Nueva venta", en: "New sale" },
+        { src: "shots/myburgers-pos-m-orders.webp", es: "Pedidos", en: "Orders" },
+        { src: "shots/myburgers-pos-m-inventory.webp", es: "Inventario", en: "Inventory" },
+        { src: "shots/myburgers-pos-m-menu.webp", es: "Menú", en: "Menu" },
+        { src: "shots/myburgers-pos-m-cost.webp", es: "Costeo", en: "Costing" },
+        { src: "shots/myburgers-pos-m-sales.webp", es: "Reportes", en: "Reports" },
+      ],
       gallery: [
         {
           src: "shots/myburgers-pos-inicio.webp",
@@ -321,6 +348,16 @@ export const PROJECTS = [
           src: "shots/myburgers-pos-costeo.webp",
           es: "Costeo de receta: margen objetivo, costo por unidad y precio sugerido.",
           en: "Recipe costing: target margin, unit cost and suggested price.",
+        },
+        {
+          src: "shots/myburgers-pos-menu.webp",
+          es: "Catálogo de menú: productos con precio y margen de ganancia calculado por plato.",
+          en: "Menu catalog: products with price and per-dish profit margin.",
+        },
+        {
+          src: "shots/myburgers-pos-recetario.webp",
+          es: "Recetario: procedimientos e ingredientes, con tiempo de preparación y porciones.",
+          en: "Recipes: procedures and ingredients, with preparation time and servings.",
         },
       ],
     },
@@ -594,6 +631,7 @@ export const UI = {
   next: { es: "Siguiente", en: "Next" },
   viewCode: { es: "Ver código", en: "View code" },
   liveDemo: { es: "Demo en vivo", en: "Live demo" },
+  phoneView: { es: "en el celular", en: "on mobile" },
   interactiveDemo: { es: "Demo interactiva", en: "Interactive demo" },
   name: { es: "Nombre", en: "Name" },
   message: { es: "Mensaje", en: "Message" },
