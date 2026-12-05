@@ -224,6 +224,18 @@ export const PROJECTS = [
     demo: "https://a-cuanto-esta-eight.vercel.app/",
     shots: {
       desktop: "shots/a-cuanto-esta-desktop.png",
+      gallery: [
+        {
+          src: "shots/a-cuanto-esta-producto.webp",
+          es: "Ficha de producto: precio por supermercado, comparación contra la inflación e historial de precios.",
+          en: "Product page: price per supermarket, comparison against inflation and price history.",
+        },
+        {
+          src: "shots/a-cuanto-esta-economia.webp",
+          es: "Dashboard económico (modo oscuro): inflación, dólar blue y oficial, riesgo país y datos del INDEC.",
+          en: "Economic dashboard (dark mode): inflation, blue and official dollar, country risk and INDEC data.",
+        },
+      ],
       mobile: "shots/a-cuanto-esta-mobile.png",
     },
   },
@@ -435,6 +447,26 @@ export const PROJECTS = [
           src: "shots/peso-argentino-arbitraje.webp",
           es: "Herramientas: simuladores de canje cable y de arbitraje cripto con costo efectivo.",
           en: "Tools: cable swap and crypto arbitrage simulators with effective cost.",
+        },
+        {
+          src: "shots/peso-argentino-dashboard.webp",
+          es: "Dashboard principal: cotizaciones del dólar (oficial, libre, MEP, contado con liqui, cripto, tarjeta) con compra, venta y spread.",
+          en: "Main dashboard: dollar quotes (official, blue, MEP, CCL, crypto, card) with buy, sell and spread.",
+        },
+        {
+          src: "shots/peso-argentino-curva-lecaps.webp",
+          es: "Curva de Lecaps y Boncaps: TEM, TNA y TEA por vencimiento, con liquidez inmediata y spread real contra el REM.",
+          en: "Lecaps and Boncaps curve: monthly, nominal and effective rates by maturity, with immediate liquidity and real spread vs. the REM survey.",
+        },
+        {
+          src: "shots/peso-argentino-al30.webp",
+          es: "Análisis del AL30: paridad, TIR, duration y calculadora de rendimiento y flujo de fondos hasta 2030.",
+          en: "AL30 analysis: parity, IRR, duration and a yield and cash-flow calculator through 2030.",
+        },
+        {
+          src: "shots/peso-argentino-copiloto.webp",
+          es: "Copiloto financiero con IA: consultas sobre macro, bonos soberanos, carry trade y régimen RIGI, con preguntas sugeridas.",
+          en: "AI financial copilot: questions about macro, sovereign bonds, carry trade and the RIGI regime, with suggested prompts.",
         },
       ],
     },
