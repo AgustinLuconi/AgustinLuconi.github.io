@@ -89,6 +89,7 @@ export const PROJECTS = [
     ],
     color: "#D4A574",
     hue: "#ffb86b",
+    thumb: "shots/casa-cambio-cuentas.webp",
     repo: "https://github.com/AgustinLuconi/Casa_de_Cambio_DEMO",
     demo: "https://agustinluconi.github.io/Casa_de_Cambio_DEMO/",
     embed: { url: "https://agustinluconi.github.io/Casa_de_Cambio_DEMO/", minWidth: 1024 },
@@ -220,6 +221,7 @@ export const PROJECTS = [
     ],
     color: "#4A6FA5",
     hue: "#5eb4ff",
+    thumb: "shots/a-cuanto-esta-desktop.png",
     repo: "https://github.com/AgustinLuconi/A_Cuanto_Esta",
     demo: "https://a-cuanto-esta-eight.vercel.app/",
     shots: {
@@ -314,6 +316,7 @@ export const PROJECTS = [
     ],
     color: "#6B8E4E",
     hue: "#7cff6b",
+    thumb: "shots/myburgers-pos-inicio.webp",
     repo: "https://github.com/AgustinLuconi/Aplicacion_Venta_Comida_DEMO",
     demo: "https://agustinluconi.github.io/Aplicacion_Venta_Comida_DEMO/",
     embed: { url: "https://agustinluconi.github.io/Aplicacion_Venta_Comida_DEMO/?embed=1" },
@@ -422,6 +425,7 @@ export const PROJECTS = [
     ],
     color: "#8E6BB0",
     hue: "#c792ff",
+    thumb: "shots/peso-argentino-dashboard.webp",
     repo: "https://github.com/AgustinLuconi/Peso_Argentino",
     demo: "https://peso-argentino-delta.vercel.app/",
     shots: {

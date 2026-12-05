@@ -37,9 +37,8 @@ export default function WorkPage() {
               className="proj-card grid w-full items-center gap-4 border border-line bg-bg2 p-4 text-left text-fg sm:p-5 md:grid-cols-[220px_1fr_auto] md:gap-6 lg:grid-cols-[220px_1fr_160px_60px]"
             >
               <div className="relative h-36 overflow-hidden bg-bg3 md:h-32.5">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_40%_50%,color-mix(in_srgb,var(--clr)_33%,transparent)_0%,transparent_65%)]" />
-                <div className="grid-lines absolute inset-0 bg-size-[30px_30px]" />
-                <div className="absolute bottom-2 left-2.5 font-mono text-[10px] text-muted"><span className="text-(--hue)">●</span> {p.num}</div>
+                <img src={`${import.meta.env.BASE_URL}${p.thumb}`} alt="" loading="lazy" className="proj-preview absolute inset-0 size-full object-cover object-top" />
+                <div className="absolute bottom-2 left-2.5 bg-bg/70 px-1.5 py-0.5 font-mono text-[10px] text-muted"><span className="text-(--hue)">●</span> {p.num}</div>
               </div>
               <div className="min-w-0">
                 <div className="mb-1.5 font-mono text-xl font-bold tracking-[-0.02em] sm:text-[22px]">{p.title}</div>

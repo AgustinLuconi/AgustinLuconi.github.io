@@ -125,11 +125,11 @@ function HomeWork() {
               className="proj-card block w-full overflow-hidden border border-line bg-bg2 p-0 text-left text-fg"
             >
               <div className="relative h-48 overflow-hidden bg-bg3 sm:h-60">
-                <div className="proj-preview absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,color-mix(in_srgb,var(--clr)_38%,transparent)_0%,transparent_60%)]" />
-                <div className="grid-lines pointer-events-none absolute inset-0 bg-size-[40px_40px]" />
-                <div className="absolute top-4 left-4 font-mono text-[11px] text-muted"><span className="text-(--hue)">●</span> project.{p.num}</div>
-                <div className="absolute top-4 right-4 font-mono text-[11px] text-muted">{p.year}</div>
-                <div className="absolute right-4 bottom-4 left-4 truncate font-mono text-[10px] text-muted">{p.stack.slice(0, 4).join(" · ")}</div>
+                <img src={`${import.meta.env.BASE_URL}${p.thumb}`} alt="" loading="lazy" className="proj-preview absolute inset-0 size-full object-cover object-top" />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-bg2/70 via-transparent to-transparent" />
+                <div className="absolute top-4 left-4 bg-bg/70 px-1.5 py-0.5 font-mono text-[11px] text-muted"><span className="text-(--hue)">●</span> project.{p.num}</div>
+                <div className="absolute top-4 right-4 bg-bg/70 px-1.5 py-0.5 font-mono text-[11px] text-muted">{p.year}</div>
+                <div className="absolute right-4 bottom-4 left-4"><span className="inline-block max-w-full truncate bg-bg/75 px-1.5 py-0.5 font-mono text-[10px] text-fg/85">{p.stack.slice(0, 4).join(" · ")}</span></div>
               </div>
               <div className="border-t border-line p-5 sm:p-6">
                 <div className="mb-2 font-mono text-xl font-bold tracking-[-0.02em] sm:text-[22px]">{p.title}</div>

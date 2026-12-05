@@ -95,9 +95,9 @@ export default function ProjectPage({ id }) {
         <Reveal delay={80} className="mt-16">
           <Label>// screenshots</Label>
           {p.shots.gallery && (
-            <div className="mb-6 grid gap-5 md:grid-cols-2">
+            <div className="no-scrollbar -mx-4 mb-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:pb-0">
               {p.shots.gallery.map((g) => (
-                <figure key={g.src} className="m-0">
+                <figure key={g.src} className="m-0 w-[85%] shrink-0 snap-center md:w-auto">
                   <div className="overflow-hidden border border-line bg-bg2">
                     <img src={shotSrc(g.src)} alt={t(g)} loading="lazy" className="block aspect-8/5 w-full object-cover object-top" />
                   </div>
@@ -109,9 +109,9 @@ export default function ProjectPage({ id }) {
           {p.shots.phone && (
             <>
               <div className="mb-3 mt-10 font-mono text-xs uppercase tracking-widest text-muted">{`// ${t(UI.phoneView)}`}</div>
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+              <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6">
                 {p.shots.phone.map((g) => (
-                  <figure key={g.src} className="m-0">
+                  <figure key={g.src} className="m-0 w-[55%] shrink-0 snap-start sm:w-auto">
                     <div className="overflow-hidden border border-line bg-bg2">
                       <img src={shotSrc(g.src)} alt={t(g)} loading="lazy" className="block aspect-390/844 w-full object-cover object-top" />
                     </div>
