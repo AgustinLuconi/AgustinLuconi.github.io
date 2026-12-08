@@ -475,6 +475,110 @@ export const PROJECTS = [
       ],
     },
   },
+  {
+    id: "sistema-comercial",
+    num: "05",
+    title: "Sistema de Gestión Comercial",
+    year: "2026",
+    category: { es: "SaaS multi-comercio · En desarrollo", en: "Multi-tenant SaaS · In development" },
+    role: {
+      es: "Fullstack · Arquitectura · Backend",
+      en: "Fullstack · Architecture · Backend",
+    },
+    summary: {
+      es: "Sistema de gestión para comercios argentinos: catálogo con stock, proveedores, clientes y caja, pensado como producto multi-comercio con roles y, más adelante, facturación electrónica de ARCA y cobros con Mercado Pago.",
+      en: "Management system for Argentine shops: catalog with stock, suppliers, customers and cash register, designed as a multi-tenant product with roles and, later, ARCA electronic invoicing and Mercado Pago payments.",
+    },
+    problem: {
+      es: "Un comercio chico suele llevar el stock, los proveedores y los clientes en planillas sueltas, y cada dato queda desconectado de los demás.",
+      en: "A small shop usually keeps stock, suppliers and customers in loose spreadsheets, and each piece of data stays disconnected from the rest.",
+    },
+    solution: {
+      es: "Un backend multi-comercio donde cada comercio ve solo sus datos (aislamiento por Row-Level Security en PostgreSQL), con usuarios y roles de administrador y cajero, y un frontend que oculta costos y proveedores al cajero.",
+      en: "A multi-tenant backend where each shop sees only its own data (Row-Level Security isolation in PostgreSQL), with admin and cashier roles, and a frontend that hides costs and suppliers from the cashier.",
+    },
+    stack: [
+      "React",
+      "TypeScript",
+      "TanStack Router",
+      "Tailwind CSS",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+    ],
+    highlights: {
+      es: [
+        {
+          t: "Aislamiento por comercio",
+          d: "Row-Level Security en PostgreSQL: cada comercio ve solo sus datos",
+        },
+        {
+          t: "Stock como libro de movimientos",
+          d: "Cada ajuste queda registrado, con pruebas de concurrencia",
+        },
+        {
+          t: "Roles y permisos",
+          d: "Administrador y cajero, con campos sensibles ocultos y validados en la API",
+        },
+        {
+          t: "Validación fiscal",
+          d: "CUIT con dígito verificador y condición frente al IVA",
+        },
+      ],
+      en: [
+        {
+          t: "Per-shop isolation",
+          d: "Row-Level Security in PostgreSQL: each shop sees only its own data",
+        },
+        {
+          t: "Stock as a movement ledger",
+          d: "Every adjustment is recorded, with concurrency tests",
+        },
+        {
+          t: "Roles and permissions",
+          d: "Admin and cashier, with sensitive fields hidden and enforced in the API",
+        },
+        {
+          t: "Tax validation",
+          d: "CUIT with check digit and VAT status",
+        },
+      ],
+    },
+    stats: [
+      { k: "Backend", v: "FastAPI" },
+      { k: "Tenancy", v: "RLS" },
+      { k: "Screens", v: "9" },
+      { k: "Status", v: "Stage 1" },
+    ],
+    color: "#2F9E8A",
+    hue: "#4fd6bd",
+    thumb: "shots/sistema-comercial-productos.webp",
+    repo: "https://github.com/AgustinLuconi/Sistema_Gestion_Comercial",
+    shots: {
+      gallery: [
+        {
+          src: "shots/sistema-comercial-productos.webp",
+          es: "Productos: precio de costo y de venta, stock mínimo con alerta de stock bajo, categoría y proveedor, conectado a la API.",
+          en: "Products: cost and sale price, minimum stock with a low-stock alert, category and supplier, connected to the API.",
+        },
+        {
+          src: "shots/sistema-comercial-proveedores.webp",
+          es: "Proveedores: contacto, CUIT validado y términos de pago.",
+          en: "Suppliers: contact, validated CUIT and payment terms.",
+        },
+        {
+          src: "shots/sistema-comercial-clientes.webp",
+          es: "Clientes: documento (DNI o CUIT) y condición frente al IVA, con búsqueda y filtros.",
+          en: "Customers: document (DNI or CUIT) and VAT status, with search and filters.",
+        },
+        {
+          src: "shots/sistema-comercial-calculadora.webp",
+          es: "Calculadora de precios: costo, percepciones de IIBB y Ganancias, margen e IVA para llegar al precio final.",
+          en: "Price calculator: cost, IIBB and income tax withholdings, margin and VAT to reach the final price.",
+        },
+      ],
+    },
+  },
 ];
 
 export const STACK = [

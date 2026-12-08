@@ -89,7 +89,7 @@ function HomeHero() {
 
 function HomeStats() {
   const stats = [
-    { k: "Projects", v: "4", c: "text-green" },
+    { k: "Projects", v: "5", c: "text-green" },
     { k: "Coding since", v: "2021", c: "text-blue" },
     { k: "Degree year", v: "3rd", c: "text-amber" },
     { k: "Internship", v: "6 mo", c: "text-pink" },
