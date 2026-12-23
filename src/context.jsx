@@ -36,6 +36,9 @@ export function Providers({ children }) {
     document.documentElement.lang = l;
   }, []);
 
+  // El idioma guardado también tiene que quedar en <html lang> desde la primera carga
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
   useEffect(() => {
     const onHash = () => setRoute(parseHash());
     window.addEventListener("hashchange", onHash);

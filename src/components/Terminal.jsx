@@ -49,7 +49,7 @@ export default function InteractiveTerminal() {
         setTimeout(() => go({ page: "project", id: p.id }), 400);
       } else add(`cat: ${target}: no such project`);
     } else if (c === "skills") {
-      STACK.forEach((s) => add(`[${s.cat}] ${s.items.map((x) => x.n).join(", ")}`));
+      STACK.forEach((s) => add(`[${s.cat}] ${s.items.join(", ")}`));
     } else if (c === "contact") {
       add(`  email    : ${AGUSTIN.email}`);
       add(`  linkedin : ${AGUSTIN.linkedin}`);

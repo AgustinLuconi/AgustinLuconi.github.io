@@ -7,19 +7,22 @@ const Label = ({ children }) => <label className="mb-1.5 block font-mono text-[1
 
 export default function ContactPage() {
   const t = useT();
-  const [state, setState] = useState("idle"); // idle | sending | sent
+  // El formulario no envía nada por sí solo: arma el correo y lo abre en la app de correo de quien escribe.
+  const [opened, setOpened] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   const onSubmit = (e) => {
     e.preventDefault();
-    setState("sending");
-    setTimeout(() => {
-      setState("sent");
-      const subject = encodeURIComponent(form.subject || "Hola desde el portfolio");
-      const body = encodeURIComponent(`Hola Agustín,\n\n${form.message}\n\n— ${form.name} (${form.email})`);
-      window.location.href = `mailto:${AGUSTIN.email}?subject=${subject}&body=${body}`;
-    }, 900);
+    const subject = encodeURIComponent(form.subject || "Hola desde el portfolio");
+    const body = encodeURIComponent(`Hola Agustín,\n\n${form.message}\n\n— ${form.name} (${form.email})`);
+    window.location.href = `mailto:${AGUSTIN.email}?subject=${subject}&body=${body}`;
+    setOpened(true);
+  };
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(AGUSTIN.email).then(() => setCopied(true), () => {});
   };
 
   const channels = [
@@ -64,13 +67,27 @@ export default function ContactPage() {
               <textarea value={form.message} onChange={set("message")} maxLength={2000} placeholder={t({ es: "Contame sobre el proyecto o rol...", en: "Tell me about the project or role..." })} required />
             </div>
             <div className="flex items-center gap-3">
-              <button type="submit" className="btn-primary" disabled={state === "sending"}>
-                {state === "idle" && <><span>$</span> send_message <span>→</span></>}
-                {state === "sending" && <><span className="inline-block animate-spin-slow">◌</span> {t(UI.sending)}</>}
-                {state === "sent" && <><span>✓</span> {t(UI.sent)}</>}
+              <button type="submit" className="btn-primary">
+                <span>$</span> {t(UI.openMail)} <span>→</span>
               </button>
               <span className="font-mono text-[11px] text-muted">{form.message.length}/2000</span>
             </div>
+            <p className="mt-4 mb-0 text-[13px] leading-normal text-muted">
+              {t({ es: "El botón abre tu app de correo con el mensaje listo para enviar.", en: "The button opens your email app with the message ready to send." })}
+            </p>
+            {opened && (
+              <div role="status" className="mt-4 border border-line2 bg-bg3 p-4 text-[13px] leading-normal">
+                {t({
+                  es: "Si no se abrió tu app de correo, escribime directo a ",
+                  en: "If your email app didn't open, write to me directly at ",
+                })}
+                <a href={`mailto:${AGUSTIN.email}`} className="text-green">{AGUSTIN.email}</a>
+                {" · "}
+                <button type="button" onClick={copyEmail} className="border-0 bg-transparent p-0 font-mono text-[13px] text-green underline">
+                  {copied ? t({ es: "copiado ✓", en: "copied ✓" }) : t({ es: "copiar", en: "copy" })}
+                </button>
+              </div>
+            )}
           </form>
         </Reveal>
 
