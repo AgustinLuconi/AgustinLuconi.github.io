@@ -661,6 +661,54 @@ export const PROJECTS = [
       en: "The code is private. Screenshots show the app with test data.",
     },
   },
+  {
+    id: "gestion-academica",
+    num: "07",
+    title: "Sistema de Gestión Académica",
+    year: "2026",
+    status: "in_development",
+    category: { es: "Sistema para un cliente real · En desarrollo", en: "System for a real client · In development" },
+    role: {
+      es: "Fullstack · Arquitectura · Integraciones",
+      en: "Fullstack · Architecture · Integrations",
+    },
+    summary: {
+      es: "Plataforma web para un instituto de inglés: legajos, asistencia, calificaciones, cuotas y documentos, con un acceso distinto para administración, secretaría, profesores y familias.",
+      en: "Web platform for an English institute: student records, attendance, grades, fees and documents, with separate access for admin, office staff, teachers and families.",
+    },
+    problem: {
+      es: "El instituto llevaba legajos en papel, notas y cuotas en varias planillas y los avisos a las familias por WhatsApp a mano. La información quedaba repartida y nadie la veía al día.",
+      en: "The institute kept paper records, grades and fees in several spreadsheets, and sent notices to families on WhatsApp by hand. Information was scattered and nobody saw it up to date.",
+    },
+    solution: {
+      es: "Un sistema con API en Express y Prisma, organizado por módulos con arquitectura hexagonal, y un frontend en React donde cada rol ve solo lo suyo. Suma avisos a las familias por WhatsApp y Telegram y un asistente con IA.",
+      en: "A system with an Express and Prisma API, organized by modules with hexagonal architecture, and a React frontend where each role sees only its own data. It adds notices to families over WhatsApp and Telegram and an AI assistant.",
+    },
+    stack: ["React", "TypeScript", "Tailwind CSS", "TanStack Query", "Zustand", "Express", "Prisma", "PostgreSQL", "Docker"],
+    highlights: {
+      es: [
+        { t: "Cuatro roles", d: "Administración, secretaría, profesores y familias, cada uno con su acceso" },
+        { t: "Cuotas", d: "Control mensual de pagos con descuento automático por hermanos" },
+        { t: "Avisos a las familias", d: "Mensajes por WhatsApp (API oficial vía YCloud) y por Telegram" },
+        { t: "Asistente con IA", d: "Cadena de modelos de varios proveedores que pasa al siguiente si uno falla" },
+      ],
+      en: [
+        { t: "Four roles", d: "Admin, office staff, teachers and families, each with its own access" },
+        { t: "Fees", d: "Monthly payment tracking with an automatic sibling discount" },
+        { t: "Notices to families", d: "Messages over WhatsApp (official API via YCloud) and Telegram" },
+        { t: "AI assistant", d: "A chain of models from several providers that moves to the next one if one fails" },
+      ],
+    },
+    stats: [
+      { k: "Roles", v: "4" },
+      { k: "Modules", v: "22" },
+      { k: "Tests", v: "900+" },
+      { k: "Backend", v: "Hexagonal" },
+    ],
+    color: "#3D6FB6",
+    hue: "#7fb0ff",
+    repo: "https://github.com/AgustinLuconi/Babylon",
+  },
 ];
 
 export const STACK = [
@@ -784,8 +832,8 @@ export const TIMELINE = [
     year: "2026",
     title: { es: "Proyectos web y mobile", en: "Web and mobile projects" },
     desc: {
-      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial y Gestión de Restaurante.",
-      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial and Restaurant Management.",
+      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Gestión de Restaurante y un sistema de gestión académica para un instituto de inglés.",
+      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Restaurant Management and an academic management system for an English institute.",
     },
   },
   {

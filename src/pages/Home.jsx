@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AGUSTIN, CV_URL, PRINCIPLES, PROJECTS, SERVICES, STACK, TIMELINE, TIMELINE_HASHES } from "../data";
 import { routeHref, useT } from "../context";
-import { AsciiFloat, Glitch, Reveal, SectionHead } from "../components/ui";
+import { AsciiFloat, Glitch, ProjectThumb, Reveal, SectionHead } from "../components/ui";
 import InteractiveTerminal from "../components/Terminal";
 
 const SECTION = "px-4 py-16 sm:px-6 md:py-20 lg:px-12";
@@ -131,7 +131,7 @@ function HomeWork() {
               className="proj-card block w-full overflow-hidden border border-line bg-bg2 p-0 text-left text-fg no-underline"
             >
               <div className="relative h-48 overflow-hidden bg-bg3 sm:h-60">
-                <img src={`${import.meta.env.BASE_URL}${p.thumb}`} alt="" loading="lazy" className="proj-preview absolute inset-0 size-full object-cover object-top" />
+                <ProjectThumb project={p} />
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-bg2/70 via-transparent to-transparent" />
                 <div className="absolute top-4 left-4 bg-bg/70 px-1.5 py-0.5 font-mono text-[11px] text-muted"><span className="text-(--hue)">●</span> project.{p.num}</div>
                 <div className="absolute top-4 right-4 bg-bg/70 px-1.5 py-0.5 font-mono text-[11px] text-muted">{p.year}</div>

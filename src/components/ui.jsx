@@ -21,6 +21,19 @@ export function Reveal({ children, delay = 0, as: Tag = "div", className = "", s
   );
 }
 
+/** Miniatura de un proyecto. Sin captura, muestra un recuadro con el número y el nombre. */
+export function ProjectThumb({ project: p }) {
+  if (p.thumb) {
+    return <img src={`${import.meta.env.BASE_URL}${p.thumb}`} alt="" loading="lazy" className="proj-preview absolute inset-0 size-full object-cover object-top" />;
+  }
+  return (
+    <div aria-hidden="true" className="proj-preview grid-lines absolute inset-0 flex flex-col items-start justify-end bg-bg3 bg-[size:24px_24px] p-4">
+      <span className="font-mono text-5xl leading-none font-extrabold text-(--hue)/40">{p.num}</span>
+      <span className="mt-1 font-mono text-[11px] text-muted">{"// screenshots soon"}</span>
+    </div>
+  );
+}
+
 /** Texto con efecto glitch al pasar el mouse. Las copias del efecto van con aria-hidden. */
 export function Glitch({ text, children, className = "" }) {
   return (
