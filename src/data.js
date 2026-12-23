@@ -662,19 +662,19 @@ export const PROJECTS = [
     },
   },
   {
-    id: "gestion-academica",
+    id: "babylon",
     num: "07",
-    title: "Sistema de Gestión Académica",
+    title: "Babylon",
     year: "2026",
     status: "in_development",
-    category: { es: "Sistema para un cliente real · En desarrollo", en: "System for a real client · In development" },
+    category: { es: "Gestión académica · En desarrollo", en: "Academic management · In development" },
     role: {
       es: "Fullstack · Arquitectura · Integraciones",
       en: "Fullstack · Architecture · Integrations",
     },
     summary: {
-      es: "Plataforma web para un instituto de inglés: legajos, asistencia, calificaciones, cuotas y documentos, con un acceso distinto para administración, secretaría, profesores y familias.",
-      en: "Web platform for an English institute: student records, attendance, grades, fees and documents, with separate access for admin, office staff, teachers and families.",
+      es: "Sistema de gestión académica para Babylon English Institute, un instituto de inglés real: legajos, asistencia, calificaciones, cuotas y documentos, con un acceso distinto para administración, secretaría, profesores y familias. Es mi proyecto final de carrera.",
+      en: "Academic management system for Babylon English Institute, a real English school: student records, attendance, grades, fees and documents, with separate access for admin, office staff, teachers and families. It's my final degree project.",
     },
     problem: {
       es: "El instituto llevaba legajos en papel, notas y cuotas en varias planillas y los avisos a las familias por WhatsApp a mano. La información quedaba repartida y nadie la veía al día.",
@@ -832,8 +832,8 @@ export const TIMELINE = [
     year: "2026",
     title: { es: "Proyectos web y mobile", en: "Web and mobile projects" },
     desc: {
-      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Gestión de Restaurante y un sistema de gestión académica para un instituto de inglés.",
-      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Restaurant Management and an academic management system for an English institute.",
+      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Gestión de Restaurante y Babylon, el sistema de gestión académica de un instituto de inglés.",
+      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Restaurant Management and Babylon, an academic management system for an English institute.",
     },
   },
   {
