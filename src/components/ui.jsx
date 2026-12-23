@@ -21,6 +21,17 @@ export function Reveal({ children, delay = 0, as: Tag = "div", className = "", s
   );
 }
 
+/** Texto con efecto glitch al pasar el mouse. Las copias del efecto van con aria-hidden. */
+export function Glitch({ text, children, className = "" }) {
+  return (
+    <span className={`glitch-hover ${className}`}>
+      {children ?? text}
+      <span aria-hidden="true" className="glitch-layer glitch-layer-1">{text}</span>
+      <span aria-hidden="true" className="glitch-layer glitch-layer-2">{text}</span>
+    </span>
+  );
+}
+
 export function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
@@ -43,8 +54,8 @@ export function CustomCursor() {
   }, []);
   return (
     <>
-      <div ref={ringRef} className="cursor-ring" />
-      <div ref={dotRef} className="cursor-dot" />
+      <div ref={ringRef} className="cursor-ring" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
     </>
   );
 }

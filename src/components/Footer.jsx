@@ -12,7 +12,7 @@ export default function Footer({ onOpenCmd }) {
   const cols = [
     { t: "pages", items: ["home", "about", "work", "stack", "contact"].map((p) => [p, routeHref({ page: p })]) },
     { t: "social", items: [["github", AGUSTIN.githubUrl], ["linkedin", AGUSTIN.linkedinUrl], ["email", `mailto:${AGUSTIN.email}`]] },
-    { t: "misc", items: [...(CV_URL ? [["cv.pdf", CV_URL]] : []), ["source", AGUSTIN.githubUrl]] },
+    { t: "misc", items: [...(CV_URL ? [["cv.pdf", CV_URL]] : []), ["source", AGUSTIN.sourceUrl]] },
   ];
   return (
     <footer className="border-t border-line bg-bg2 px-4 pt-12 pb-8 sm:px-6 lg:px-12">

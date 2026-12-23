@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { Providers, useRoute } from "./context";
+import { Providers, useLang, useRoute } from "./context";
+import { PROJECTS } from "./data";
 import { CustomCursor } from "./components/ui";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
@@ -11,8 +12,28 @@ import StackPage from "./pages/Stack";
 import ContactPage from "./pages/Contact";
 import ProjectPage from "./pages/Project";
 
+const BASE_TITLE = "Agustín Luconi · Desarrollador junior";
+const PAGE_TITLES = {
+  about: { es: "Sobre mí", en: "About" },
+  work: { es: "Proyectos", en: "Projects" },
+  stack: { es: "Stack", en: "Stack" },
+  contact: { es: "Contacto", en: "Contact" },
+};
+
+/** Título de la pestaña según la página, para buscadores, historial y lectores de pantalla */
+function useDocumentTitle(route) {
+  const { lang } = useLang();
+  useEffect(() => {
+    let name = null;
+    if (route.page === "project") name = PROJECTS.find((p) => p.id === route.id)?.title ?? null;
+    else if (PAGE_TITLES[route.page]) name = PAGE_TITLES[route.page][lang];
+    document.title = name ? `${name} · Agustín Luconi` : BASE_TITLE;
+  }, [route, lang]);
+}
+
 function Page() {
   const { route } = useRoute();
+  useDocumentTitle(route);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [route]);
   switch (route.page) {
     case "about": return <AboutPage />;
@@ -58,9 +79,12 @@ export default function App() {
 
   return (
     <Providers>
+      <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>
+        Saltar al contenido
+      </a>
       <CustomCursor />
       <Nav onOpenCmd={openCmd} />
-      <main><Page /></main>
+      <main id="main" tabIndex={-1} className="outline-none"><Page /></main>
       <Footer onOpenCmd={openCmd} />
       <CommandPalette open={cmdOpen} onClose={closeCmd} />
       <FloatingHint />

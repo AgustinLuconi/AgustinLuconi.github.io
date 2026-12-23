@@ -10,16 +10,16 @@ export default function CommandPalette({ open, onClose }) {
   const inputRef = useRef(null);
 
   const cmds = useMemo(() => [
-    { icon: "⌂", label: "Go to Home", hint: "g h", action: () => go({ page: "home" }) },
-    { icon: "◆", label: "About me", hint: "g a", action: () => go({ page: "about" }) },
-    { icon: "▲", label: "Projects", hint: "g w", action: () => go({ page: "work" }) },
-    { icon: "■", label: "Tech stack", hint: "g s", action: () => go({ page: "stack" }) },
-    { icon: "✉", label: "Contact", hint: "g c", action: () => go({ page: "contact" }) },
+    { icon: "⌂", label: "Go to Home", hint: "", action: () => go({ page: "home" }) },
+    { icon: "◆", label: "About me", hint: "", action: () => go({ page: "about" }) },
+    { icon: "▲", label: "Projects", hint: "", action: () => go({ page: "work" }) },
+    { icon: "■", label: "Tech stack", hint: "", action: () => go({ page: "stack" }) },
+    { icon: "✉", label: "Contact", hint: "", action: () => go({ page: "contact" }) },
     ...PROJECTS.map((p) => ({ icon: "→", label: `Open: ${p.title}`, hint: p.num, action: () => go({ page: "project", id: p.id }) })),
-    { icon: "⌥", label: `Switch to ${lang === "es" ? "English" : "Español"}`, hint: "l", action: () => setLang(lang === "es" ? "en" : "es") },
-    { icon: "↗", label: "Open GitHub", hint: "gh", action: () => window.open(AGUSTIN.githubUrl, "_blank", "noopener") },
-    { icon: "↗", label: "Open LinkedIn", hint: "li", action: () => window.open(AGUSTIN.linkedinUrl, "_blank", "noopener") },
-    { icon: "@", label: "Copy email", hint: "e", action: () => navigator.clipboard?.writeText(AGUSTIN.email) },
+    { icon: "⌥", label: `Switch to ${lang === "es" ? "English" : "Español"}`, hint: "", action: () => setLang(lang === "es" ? "en" : "es") },
+    { icon: "↗", label: "Open GitHub", hint: "", action: () => window.open(AGUSTIN.githubUrl, "_blank", "noopener") },
+    { icon: "↗", label: "Open LinkedIn", hint: "", action: () => window.open(AGUSTIN.linkedinUrl, "_blank", "noopener") },
+    { icon: "@", label: "Copy email", hint: "", action: () => navigator.clipboard?.writeText(AGUSTIN.email) },
   ], [lang, go, setLang]);
 
   const filtered = cmds.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
@@ -43,19 +43,31 @@ export default function CommandPalette({ open, onClose }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-1000 flex animate-fade-up-fast items-start justify-center bg-black/60 px-3 pt-[12vh] backdrop-blur-sm" onClick={onClose}>
-      <div className="w-160 max-w-full overflow-hidden border border-line2 bg-bg2 font-mono shadow-[0_24px_80px_rgba(0,0,0,0.6)]" onClick={(e) => e.stopPropagation()}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        className="w-160 max-w-full overflow-hidden border border-line2 bg-bg2 font-mono shadow-[0_24px_80px_rgba(0,0,0,0.6)]"
+        onClick={(e) => e.stopPropagation()}
+      >
         <input
           ref={inputRef}
+          aria-label="Command"
+          aria-controls="cmd-list"
+          aria-activedescendant={filtered[idx] ? `cmd-${idx}` : undefined}
           className="border-0 border-b border-line bg-transparent px-5 py-4.5 text-base"
           placeholder="Type a command..."
           value={q}
           onChange={(e) => { setQ(e.target.value); setIdx(0); }}
         />
-        <div className="nb max-h-100 overflow-y-auto">
+        <div id="cmd-list" role="listbox" className="nb max-h-100 overflow-y-auto">
           {filtered.length === 0 && <div className="p-5 text-[13px] text-muted">No results</div>}
           {filtered.map((c, i) => (
             <div
               key={i}
+              id={`cmd-${i}`}
+              role="option"
+              aria-selected={i === idx}
               onClick={() => { c.action(); onClose(); }}
               onMouseEnter={() => setIdx(i)}
               className={`flex cursor-pointer items-center gap-3 border-l-2 px-5 py-2.5 text-sm ${i === idx ? "border-green bg-bg3" : "border-transparent"}`}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AGUSTIN, CV_URL, PRINCIPLES, PROJECTS, SERVICES, STACK, TIMELINE, TIMELINE_HASHES } from "../data";
-import { useRoute, useT } from "../context";
-import { AsciiFloat, Reveal, SectionHead } from "../components/ui";
+import { routeHref, useT } from "../context";
+import { AsciiFloat, Glitch, Reveal, SectionHead } from "../components/ui";
 import InteractiveTerminal from "../components/Terminal";
 
 const SECTION = "px-4 py-16 sm:px-6 md:py-20 lg:px-12";
@@ -21,14 +21,21 @@ export default function HomePage() {
   );
 }
 
+// Hora de Mendoza, no la de quien visita la página
+const MENDOZA_TIME = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "America/Argentina/Mendoza",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
 function LiveClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const i = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(i); }, []);
-  return <span>{now.toLocaleTimeString("en-GB")}</span>;
+  return <time dateTime={now.toISOString()}>{MENDOZA_TIME.format(now)}</time>;
 }
 
 function HomeHero() {
-  const { go } = useRoute();
   const t = useT();
   return (
     <section className="relative overflow-hidden px-4 pt-10 pb-12 sm:px-6 md:pt-16 lg:min-h-170 lg:px-12">
@@ -53,7 +60,7 @@ function HomeHero() {
           <h1 className="m-0 mb-6 font-mono text-6xl leading-[0.95] font-extrabold tracking-[-0.045em] sm:text-8xl lg:text-[132px]">
             <span className="font-normal text-muted">{"> "}</span>
             Agustín<br />
-            <span className="glitch-hover text-green" data-text="Luconi">Luconi</span>
+            <Glitch text="Luconi" className="text-green" />
             <span className="blink-caret text-green" />
           </h1>
 
@@ -67,12 +74,12 @@ function HomeHero() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <button onClick={() => go({ page: "work" })} className="btn-primary">
+            <a href={routeHref({ page: "work" })} className="btn-primary">
               <span>$</span> {t({ es: "ver_proyectos", en: "view_projects" })} <span>→</span>
-            </button>
-            <button onClick={() => go({ page: "contact" })} className="btn-ghost">
+            </a>
+            <a href={routeHref({ page: "contact" })} className="btn-ghost">
               <span className="text-green">@</span> {t({ es: "contactame", en: "contact_me" })}
-            </button>
+            </a>
             {CV_URL && (
               <a href={CV_URL} className="btn-ghost text-muted" download>
                 <span className="text-amber">↓</span> cv.pdf
@@ -89,7 +96,7 @@ function HomeHero() {
 
 function HomeStats() {
   const stats = [
-    { k: "Projects", v: "5", c: "text-green" },
+    { k: "Projects", v: String(PROJECTS.length), c: "text-green" },
     { k: "Coding since", v: "2021", c: "text-blue" },
     { k: "Degree year", v: "3rd", c: "text-amber" },
     { k: "Internship", v: "6 mo", c: "text-pink" },
@@ -109,7 +116,6 @@ function HomeStats() {
 }
 
 function HomeWork() {
-  const { go } = useRoute();
   const t = useT();
   return (
     <section className={`relative ${SECTION}`}>
@@ -120,9 +126,9 @@ function HomeWork() {
       <div className="grid gap-5 md:grid-cols-2">
         {PROJECTS.map((p, i) => (
           <Reveal key={p.id} delay={i * 70} style={{ "--hue": p.hue, "--clr": p.color }}>
-            <button
-              onClick={() => go({ page: "project", id: p.id })}
-              className="proj-card block w-full overflow-hidden border border-line bg-bg2 p-0 text-left text-fg"
+            <a
+              href={routeHref({ page: "project", id: p.id })}
+              className="proj-card block w-full overflow-hidden border border-line bg-bg2 p-0 text-left text-fg no-underline"
             >
               <div className="relative h-48 overflow-hidden bg-bg3 sm:h-60">
                 <img src={`${import.meta.env.BASE_URL}${p.thumb}`} alt="" loading="lazy" className="proj-preview absolute inset-0 size-full object-cover object-top" />
@@ -139,7 +145,7 @@ function HomeWork() {
                   <span className="font-mono text-[13px] text-green">view →</span>
                 </div>
               </div>
-            </button>
+            </a>
           </Reveal>
         ))}
       </div>
@@ -186,15 +192,14 @@ function HomeTimeline() {
 }
 
 function HomeStackPreview() {
-  const { go } = useRoute();
   return (
     <section className={`border-t border-line bg-bg2 ${SECTION}`}>
       <SectionHead
         n="05" color="text-pink" title="stack" suffix=".json"
         right={
-          <button onClick={() => go({ page: "stack" })} className="border-0 bg-transparent font-mono text-[13px] text-green sm:ml-auto">
+          <a href={routeHref({ page: "stack" })} className="font-mono text-[13px] text-green no-underline sm:ml-auto">
             see all →
-          </button>
+          </a>
         }
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -240,7 +245,6 @@ function HomeServices() {
 }
 
 function HomeCTA() {
-  const { go } = useRoute();
   const t = useT();
   return (
     <section className="relative overflow-hidden border-t border-line bg-bg2 px-4 pt-20 pb-16 sm:px-6 md:pt-28 lg:px-12">
@@ -253,9 +257,9 @@ function HomeCTA() {
         <p className="mx-auto mb-10 max-w-140 text-base leading-normal text-muted sm:text-lg">
           {t({ es: "Busco mi primera oportunidad formal. Si tenés un equipo, un proyecto o una idea — hablemos.", en: "I'm looking for my first formal opportunity. If you have a team, a project or an idea — let's talk." })}
         </p>
-        <button onClick={() => go({ page: "contact" })} className="btn-primary px-5.5 py-3.5 text-[15px]">
+        <a href={routeHref({ page: "contact" })} className="btn-primary px-5.5 py-3.5 text-[15px]">
           <span>$</span> open_contact_form <span>→</span>
-        </button>
+        </a>
       </Reveal>
     </section>
   );

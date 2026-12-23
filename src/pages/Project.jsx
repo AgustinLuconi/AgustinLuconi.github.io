@@ -1,6 +1,6 @@
 import { PROJECTS, UI } from "../data";
-import { useRoute, useT } from "../context";
-import { Reveal } from "../components/ui";
+import { routeHref, useT } from "../context";
+import { Glitch, Reveal } from "../components/ui";
 
 const Dots = ({ size = "size-2.5" }) => (
   <>
@@ -15,22 +15,21 @@ const Label = ({ children, className = "text-(--hue)" }) => (
 );
 
 export default function ProjectPage({ id }) {
-  const { go } = useRoute();
   const t = useT();
   const p = PROJECTS.find((x) => x.id === id) || PROJECTS[0];
   const nextP = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
 
   return (
     <div className="animate-fade-up px-4 pt-8 pb-20 sm:px-6 lg:px-12" style={{ "--hue": p.hue, "--clr": p.color }}>
-      <button onClick={() => go({ page: "work" })} className="mb-8 border-0 bg-transparent font-mono text-xs text-muted">
+      <a href={routeHref({ page: "work" })} className="mb-8 inline-block font-mono text-xs text-muted no-underline">
         <span className="text-green">cd</span> ../work
-      </button>
+      </a>
 
       <Reveal>
         <div className="mb-3 font-mono text-xs text-muted">{`// project.${p.num} · ${p.year} · ${t(p.category)}`}</div>
         <h1 className="m-0 font-mono text-4xl leading-none font-extrabold tracking-[-0.04em] break-words sm:text-6xl lg:text-[88px]">
           <span className="font-normal text-muted">{"> "}</span>
-          <span className="glitch-hover" data-text={p.title}>{p.title}</span>
+          <Glitch text={p.title} />
         </h1>
         <p className="mt-6 max-w-205 text-base leading-normal text-muted sm:text-xl">{t(p.summary)}</p>
       </Reveal>
@@ -38,6 +37,7 @@ export default function ProjectPage({ id }) {
       <Reveal delay={80} className="mt-8 flex flex-wrap gap-2.5">
         {p.repo && <a href={p.repo} target="_blank" rel="noopener noreferrer" className="btn-primary bg-(--hue)"><span>↗</span> {t(UI.viewCode)}</a>}
         {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer" className="btn-ghost"><span className="text-(--hue)">▶</span> {t(UI.liveDemo)}</a>}
+        {p.privateNote && <p className="m-0 self-center font-mono text-xs text-muted">{t(p.privateNote)}</p>}
       </Reveal>
 
       {p.embed ? (
@@ -136,7 +136,7 @@ export default function ProjectPage({ id }) {
 
       <Reveal delay={80} className="mt-12">
         <div className="border border-line bg-bg2">
-          {[["year", p.year], ["role", t(p.role)], ["type", t(p.category)], ["stack_size", `${p.stack.length} techs`], ["status", "shipped"]].map(([k, v]) => (
+          {[["year", p.year], ["role", t(p.role)], ["type", t(p.category)], ["stack_size", `${p.stack.length} techs`], ["status", p.status || "shipped"]].map(([k, v]) => (
             <div key={k} className="grid grid-cols-[110px_1fr] gap-3 border-b border-line px-4 py-3.5 font-mono text-[13px] last:border-b-0 sm:grid-cols-[200px_1fr] sm:px-5 sm:text-sm">
               <span className="text-(--hue)">.{k}</span>
               <span className="min-w-0 break-words">{v}</span>
@@ -147,13 +147,13 @@ export default function ProjectPage({ id }) {
 
       <Reveal delay={80} className="mt-16 border-t border-line pt-10">
         <div className="mb-1.5 font-mono text-xs text-muted">{`// ${t(UI.next).toLowerCase()}_project`}</div>
-        <button
-          onClick={() => go({ page: "project", id: nextP.id })}
-          className="border-0 bg-transparent p-0 text-left font-mono text-2xl font-bold tracking-[-0.04em] break-words text-(--hue) sm:text-4xl lg:text-5xl"
+        <a
+          href={routeHref({ page: "project", id: nextP.id })}
+          className="inline-block font-mono text-2xl font-bold tracking-[-0.04em] break-words text-(--hue) no-underline sm:text-4xl lg:text-5xl"
           style={{ "--hue": nextP.hue }}
         >
           {nextP.title} →
-        </button>
+        </a>
       </Reveal>
     </div>
   );

@@ -6,6 +6,7 @@ export const AGUSTIN = {
   linkedinUrl: "https://www.linkedin.com/in/agustin-luconi",
   github: "github.com/AgustinLuconi",
   githubUrl: "https://github.com/AgustinLuconi",
+  sourceUrl: "https://github.com/AgustinLuconi/AgustinLuconi.github.io",
   location: "Mendoza, AR",
   tz: "GMT-3",
 };
@@ -221,11 +222,11 @@ export const PROJECTS = [
     ],
     color: "#4A6FA5",
     hue: "#5eb4ff",
-    thumb: "shots/a-cuanto-esta-desktop.png",
+    thumb: "shots/a-cuanto-esta-desktop.webp",
     repo: "https://github.com/AgustinLuconi/A_Cuanto_Esta",
     demo: "https://a-cuanto-esta-eight.vercel.app/",
     shots: {
-      desktop: "shots/a-cuanto-esta-desktop.png",
+      desktop: "shots/a-cuanto-esta-desktop.webp",
       gallery: [
         {
           src: "shots/a-cuanto-esta-producto.webp",
@@ -238,7 +239,7 @@ export const PROJECTS = [
           en: "Economic dashboard (dark mode): inflation, blue and official dollar, country risk and INDEC data.",
         },
       ],
-      mobile: "shots/a-cuanto-esta-mobile.png",
+      mobile: "shots/a-cuanto-esta-mobile.webp",
     },
   },
   {
@@ -429,8 +430,8 @@ export const PROJECTS = [
     repo: "https://github.com/AgustinLuconi/Peso_Argentino",
     demo: "https://peso-argentino-delta.vercel.app/",
     shots: {
-      desktop: "shots/peso-argentino-desktop.png",
-      mobile: "shots/peso-argentino-mobile.png",
+      desktop: "shots/peso-argentino-desktop.webp",
+      mobile: "shots/peso-argentino-mobile.webp",
       gallery: [
         {
           src: "shots/peso-argentino-mercados.webp",
@@ -480,6 +481,7 @@ export const PROJECTS = [
     num: "05",
     title: "Sistema de Gestión Comercial",
     year: "2026",
+    status: "in_development",
     category: { es: "SaaS multi-comercio · En desarrollo", en: "Multi-tenant SaaS · In development" },
     role: {
       es: "Fullstack · Arquitectura · Backend",
@@ -577,6 +579,86 @@ export const PROJECTS = [
           en: "Price calculator: cost, IIBB and income tax withholdings, margin and VAT to reach the final price.",
         },
       ],
+    },
+  },
+  {
+    id: "gestion-restaurante",
+    num: "06",
+    title: "Gestión de Restaurante",
+    year: "2026",
+    status: "completed",
+    category: { es: "Web app en tiempo real", en: "Real-time web app" },
+    role: {
+      es: "Fullstack · Backend · Tiempo real",
+      en: "Fullstack · Backend · Real time",
+    },
+    summary: {
+      es: "App web para manejar los pedidos de un restaurante de punta a punta: cliente, recepción, cocina y administración, con pantallas que se actualizan solas.",
+      en: "Web app to run a restaurant's orders end to end: customer, front desk, kitchen and admin, with screens that update by themselves.",
+    },
+    problem: {
+      es: "En un restaurante el pedido pasa por varias manos: el cliente, la caja, la cocina y otra vez la caja. Si cada uno lo anota por su lado, se pierden pedidos, se cobra mal y nadie sabe cuánto falta.",
+      en: "In a restaurant an order passes through many hands: the customer, the register, the kitchen and back to the register. If each one writes it down separately, orders get lost, payments go wrong and nobody knows how long is left.",
+    },
+    solution: {
+      es: "Un backend con FastAPI que define los estados del pedido y qué rol puede moverlo, y avisa por WebSocket a cada pantalla. Recepción cobra con vuelto y pagos parciales, cocina ve los tiempos con semáforo y el admin maneja stock, recetas, compras, caja y reportes.",
+      en: "A FastAPI backend that defines the order states and which role can move each one, and notifies every screen over WebSocket. The front desk takes payments with change and partial payments, the kitchen sees times with a traffic light, and the admin manages stock, recipes, purchases, the cash register and reports.",
+    },
+    stack: ["React", "TypeScript", "Tailwind CSS", "FastAPI", "SQLModel", "PostgreSQL", "WebSockets", "Docker"],
+    highlights: {
+      es: [
+        { t: "Tiempo real", d: "Cada pantalla recibe por WebSocket solo lo que le corresponde" },
+        { t: "Estados y permisos", d: "Máquina de estados del pedido con reglas por rol e historial de cambios" },
+        { t: "Caja y cobros", d: "Vuelto, pagos parciales, devoluciones y cierre de turno con arqueo" },
+        { t: "Costos y stock", d: "Recetas que descuentan insumos, mermas, costo real contra teórico e ingeniería de menú" },
+      ],
+      en: [
+        { t: "Real time", d: "Each screen gets only what it needs over WebSocket" },
+        { t: "States and permissions", d: "Order state machine with per-role rules and change history" },
+        { t: "Register and payments", d: "Change, partial payments, refunds and end-of-shift cash count" },
+        { t: "Costs and stock", d: "Recipes that deduct ingredients, waste, actual vs. theoretical cost and menu engineering" },
+      ],
+    },
+    stats: [
+      { k: "Roles", v: "4" },
+      { k: "Tests", v: "54" },
+      { k: "Real time", v: "WS" },
+      { k: "Database", v: "PG 18" },
+    ],
+    color: "#C2532E",
+    hue: "#ff8a5c",
+    thumb: "shots/gestion-restaurante-recepcion.webp",
+    shots: {
+      gallery: [
+        {
+          src: "shots/gestion-restaurante-recepcion.webp",
+          es: "Recepción: pedidos por aceptar, en cocina y listos para entregar, con estado de pago y notas.",
+          en: "Front desk: orders to accept, in the kitchen and ready to hand over, with payment status and notes.",
+        },
+        {
+          src: "shots/gestion-restaurante-cobro.webp",
+          es: "Cobro: efectivo, débito, crédito, transferencia o MercadoPago, con vuelto y pagos parciales.",
+          en: "Payment: cash, debit, credit, transfer or MercadoPago, with change and partial payments.",
+        },
+        {
+          src: "shots/gestion-restaurante-cocina.webp",
+          es: "Cocina: pedidos por hacer y en preparación, con semáforo de tiempos y aclaraciones de cada plato.",
+          en: "Kitchen: orders to do and in progress, with a time traffic light and notes for each dish.",
+        },
+        {
+          src: "shots/gestion-restaurante-stock.webp",
+          es: "Stock de insumos: mínimo por insumo, último costo y proveedor, con alerta cuando falta.",
+          en: "Ingredient stock: minimum per item, last cost and supplier, with an alert when it runs low.",
+        },
+      ],
+      phone: [
+        { src: "shots/gestion-restaurante-m-menu-oscuro.webp", es: "Menú del cliente", en: "Customer menu" },
+        { src: "shots/gestion-restaurante-m-menu-claro.webp", es: "Modo claro", en: "Light mode" },
+      ],
+    },
+    privateNote: {
+      es: "El código es privado. Las capturas son de la app con datos de prueba.",
+      en: "The code is private. Screenshots show the app with test data.",
     },
   },
 ];
@@ -702,8 +784,8 @@ export const TIMELINE = [
     year: "2026",
     title: { es: "Proyectos web y mobile", en: "Web and mobile projects" },
     desc: {
-      es: "¿A cuánto está?, MyBurgers POS y Peso Argentino.",
-      en: "¿A cuánto está?, MyBurgers POS and Peso Argentino.",
+      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial y Gestión de Restaurante.",
+      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial and Restaurant Management.",
     },
   },
   {
@@ -777,8 +859,7 @@ export const UI = {
   message: { es: "Mensaje", en: "Message" },
   subject: { es: "Asunto", en: "Subject" },
   send: { es: "Enviar", en: "Send" },
-  sending: { es: "Enviando...", en: "Sending..." },
-  sent: { es: "¡Enviado!", en: "Sent!" },
+  openMail: { es: "abrir_mi_correo", en: "open_my_email" },
 };
 
 // PDF del CV, servido desde /public.
