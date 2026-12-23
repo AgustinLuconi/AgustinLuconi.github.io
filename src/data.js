@@ -582,19 +582,19 @@ export const PROJECTS = [
     },
   },
   {
-    id: "gestion-restaurante",
+    id: "sobremesa",
     num: "06",
-    title: "Gestión de Restaurante",
+    title: "Sobremesa",
     year: "2026",
     status: "completed",
-    category: { es: "Web app en tiempo real", en: "Real-time web app" },
+    category: { es: "Gestión para restaurantes · Tiempo real", en: "Restaurant management · Real time" },
     role: {
       es: "Fullstack · Backend · Tiempo real",
       en: "Fullstack · Backend · Real time",
     },
     summary: {
-      es: "App web para manejar los pedidos de un restaurante de punta a punta: cliente, recepción, cocina y administración, con pantallas que se actualizan solas.",
-      en: "Web app to run a restaurant's orders end to end: customer, front desk, kitchen and admin, with screens that update by themselves.",
+      es: "Sistema de gestión para restaurantes: maneja los pedidos de punta a punta entre cliente, recepción, cocina y administración, con pantallas que se actualizan solas.",
+      en: "Restaurant management system: it runs orders end to end between customer, front desk, kitchen and admin, with screens that update by themselves.",
     },
     problem: {
       es: "En un restaurante el pedido pasa por varias manos: el cliente, la caja, la cocina y otra vez la caja. Si cada uno lo anota por su lado, se pierden pedidos, se cobra mal y nadie sabe cuánto falta.",
@@ -627,33 +627,33 @@ export const PROJECTS = [
     ],
     color: "#C2532E",
     hue: "#ff8a5c",
-    thumb: "shots/gestion-restaurante-recepcion.webp",
+    thumb: "shots/sobremesa-recepcion.webp",
     shots: {
       gallery: [
         {
-          src: "shots/gestion-restaurante-recepcion.webp",
+          src: "shots/sobremesa-recepcion.webp",
           es: "Recepción: pedidos por aceptar, en cocina y listos para entregar, con estado de pago y notas.",
           en: "Front desk: orders to accept, in the kitchen and ready to hand over, with payment status and notes.",
         },
         {
-          src: "shots/gestion-restaurante-cobro.webp",
+          src: "shots/sobremesa-cobro.webp",
           es: "Cobro: efectivo, débito, crédito, transferencia o MercadoPago, con vuelto y pagos parciales.",
           en: "Payment: cash, debit, credit, transfer or MercadoPago, with change and partial payments.",
         },
         {
-          src: "shots/gestion-restaurante-cocina.webp",
+          src: "shots/sobremesa-cocina.webp",
           es: "Cocina: pedidos por hacer y en preparación, con semáforo de tiempos y aclaraciones de cada plato.",
           en: "Kitchen: orders to do and in progress, with a time traffic light and notes for each dish.",
         },
         {
-          src: "shots/gestion-restaurante-stock.webp",
+          src: "shots/sobremesa-stock.webp",
           es: "Stock de insumos: mínimo por insumo, último costo y proveedor, con alerta cuando falta.",
           en: "Ingredient stock: minimum per item, last cost and supplier, with an alert when it runs low.",
         },
       ],
       phone: [
-        { src: "shots/gestion-restaurante-m-menu-oscuro.webp", es: "Menú del cliente", en: "Customer menu" },
-        { src: "shots/gestion-restaurante-m-menu-claro.webp", es: "Modo claro", en: "Light mode" },
+        { src: "shots/sobremesa-m-menu-oscuro.webp", es: "Menú del cliente", en: "Customer menu" },
+        { src: "shots/sobremesa-m-menu-claro.webp", es: "Modo claro", en: "Light mode" },
       ],
     },
     privateNote: {
@@ -832,8 +832,8 @@ export const TIMELINE = [
     year: "2026",
     title: { es: "Proyectos web y mobile", en: "Web and mobile projects" },
     desc: {
-      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Gestión de Restaurante y Babylon, el sistema de gestión académica de un instituto de inglés.",
-      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Restaurant Management and Babylon, an academic management system for an English institute.",
+      es: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Sobremesa (gestión para restaurantes) y Babylon, el sistema de gestión académica de un instituto de inglés.",
+      en: "¿A cuánto está?, MyBurgers POS, Peso Argentino, Sistema de Gestión Comercial, Sobremesa (restaurant management) and Babylon, an academic management system for an English institute.",
     },
   },
   {
